@@ -1,0 +1,3572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Library - Information Management</title>
+    <link href="[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:wght@400;700&display=swap)" rel="stylesheet">
+    <link rel="stylesheet" href="[cdnjs.cloudflare.com](https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css)">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-light: #dbeafe;
+            --secondary: #0f172a;
+            --accent: #8b5cf6;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-400: #94a3b8;
+            --gray-500: #64748b;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1e293b;
+            --gray-900: #0f172a;
+            --radius: 12px;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--gray-50);
+            color: var(--gray-800);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: white;
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        .logo-text h1 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+        }
+
+        .logo-text span {
+            font-size: 0.875rem;
+            opacity: 0.9;
+            font-weight: 400;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50px;
+            padding: 0.5rem 1rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: var(--transition);
+        }
+
+        .search-box:focus-within {
+            background: rgba(255, 255, 255, 0.25);
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .search-box input {
+            background: none;
+            border: none;
+            color: white;
+            padding: 0.25rem 0.5rem;
+            font-size: 0.875rem;
+            width: 200px;
+            outline: none;
+        }
+
+        .search-box input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .search-box i {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .progress-tracker {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+        }
+
+        .progress-tracker i {
+            color: var(--warning);
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--secondary);
+            border-bottom: 1px solid var(--gray-700);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 0;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .nav-links::-webkit-scrollbar {
+            display: none;
+        }
+
+        .nav-links li {
+            flex-shrink: 0;
+        }
+
+        .nav-links a {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 1.25rem;
+            color: var(--gray-300);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: var(--transition);
+            border-bottom: 3px solid transparent;
+            white-space: nowrap;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: white;
+            background: rgba(255, 255, 255, 0.05);
+            border-bottom-color: var(--primary);
+        }
+
+        .nav-links a i {
+            font-size: 1rem;
+        }
+
+        /* Main Content */
+        main {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Welcome Section */
+        .welcome-section {
+            background: linear-gradient(135deg, var(--gray-800) 0%, var(--gray-900) 100%);
+            color: white;
+            border-radius: var(--radius);
+            padding: 3rem;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 40%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='[w3.org](http://www.w3.org/2000/svg)'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%239C92AC' fill-opacity='0.08'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+
+        .welcome-content {
+            position: relative;
+            z-index: 1;
+            max-width: 700px;
+        }
+
+        .welcome-section h2 {
+            font-family: 'Merriweather', serif;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .welcome-section p {
+            color: var(--gray-300);
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .quick-stats {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--gray-400);
+        }
+
+        /* Topic Cards Grid */
+        .topics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .topic-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .topic-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transform: scaleX(0);
+            transition: var(--transition);
+        }
+
+        .topic-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--primary-light);
+        }
+
+        .topic-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .topic-card.active {
+            border-color: var(--primary);
+        }
+
+        .topic-card.active::before {
+            transform: scaleX(1);
+        }
+
+        .topic-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .topic-card:nth-child(1) .topic-icon { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
+        .topic-card:nth-child(2) .topic-icon { background: linear-gradient(135deg, #8b5cf6, #6d28d9); }
+        .topic-card:nth-child(3) .topic-icon { background: linear-gradient(135deg, #10b981, #059669); }
+        .topic-card:nth-child(4) .topic-icon { background: linear-gradient(135deg, #f59e0b, #d97706); }
+        .topic-card:nth-child(5) .topic-icon { background: linear-gradient(135deg, #ef4444, #dc2626); }
+
+        .topic-card h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--gray-800);
+        }
+
+        .topic-card p {
+            font-size: 0.875rem;
+            color: var(--gray-500);
+            margin-bottom: 1rem;
+        }
+
+        .topic-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.75rem;
+            color: var(--gray-400);
+        }
+
+        .topic-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .completion-badge {
+            background: var(--success);
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        /* Content Section */
+        .content-section {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .content-header {
+            background: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            color: var(--gray-500);
+            margin-bottom: 1rem;
+        }
+
+        .breadcrumb a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .content-title {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .content-title .icon-wrapper {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            color: white;
+        }
+
+        .content-title h2 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.75rem;
+            color: var(--gray-900);
+        }
+
+        .content-description {
+            color: var(--gray-600);
+            font-size: 1rem;
+            max-width: 800px;
+        }
+
+        .content-tabs {
+            display: flex;
+            gap: 0.5rem;
+            border-bottom: 2px solid var(--gray-200);
+            margin-bottom: 2rem;
+            overflow-x: auto;
+            padding-bottom: 0;
+        }
+
+        .content-tab {
+            padding: 1rem 1.5rem;
+            background: none;
+            border: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--gray-500);
+            cursor: pointer;
+            transition: var(--transition);
+            white-space: nowrap;
+            position: relative;
+        }
+
+        .content-tab::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--primary);
+            transform: scaleX(0);
+            transition: var(--transition);
+        }
+
+        .content-tab:hover {
+            color: var(--gray-700);
+        }
+
+        .content-tab.active {
+            color: var(--primary);
+        }
+
+        .content-tab.active::after {
+            transform: scaleX(1);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        /* Article Content */
+        .article-content {
+            background: white;
+            border-radius: var(--radius);
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .article-content h3 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.4rem;
+            color: var(--gray-900);
+            margin: 2rem 0 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--gray-200);
+        }
+
+        .article-content h3:first-child {
+            margin-top: 0;
+            padding-top: 0;
+            border-top: none;
+        }
+
+        .article-content h4 {
+            font-size: 1.1rem;
+            color: var(--gray-800);
+            margin: 1.5rem 0 0.75rem;
+        }
+
+        .article-content p {
+            margin-bottom: 1rem;
+            color: var(--gray-700);
+        }
+
+        .article-content ul,
+        .article-content ol {
+            margin: 1rem 0 1.5rem 1.5rem;
+            color: var(--gray-700);
+        }
+
+        .article-content li {
+            margin-bottom: 0.5rem;
+        }
+
+        .article-content strong {
+            color: var(--gray-900);
+        }
+
+        .highlight-box {
+            background: var(--primary-light);
+            border-left: 4px solid var(--primary);
+            padding: 1.25rem 1.5rem;
+            border-radius: 0 var(--radius) var(--radius) 0;
+            margin: 1.5rem 0;
+        }
+
+        .highlight-box.warning {
+            background: #fef3c7;
+            border-left-color: var(--warning);
+        }
+
+        .highlight-box.success {
+            background: #d1fae5;
+            border-left-color: var(--success);
+        }
+
+        .highlight-box h4 {
+            margin: 0 0 0.5rem;
+            color: var(--gray-900);
+            font-size: 1rem;
+        }
+
+        .highlight-box p {
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        .key-terms {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .term-card {
+            background: var(--gray-50);
+            border-radius: 8px;
+            padding: 1rem;
+            border: 1px solid var(--gray-200);
+        }
+
+        .term-card dt {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .term-card dd {
+            font-size: 0.9rem;
+            color: var(--gray-600);
+        }
+
+        /* Video Section */
+        .video-section {
+            background: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .video-section h3 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .video-section h3 i {
+            color: var(--danger);
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .video-card {
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .video-card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-2px);
+        }
+
+        .video-thumbnail {
+            position: relative;
+            aspect-ratio: 16/9;
+            background: var(--gray-200);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .video-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .video-thumbnail .play-btn {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--danger);
+            font-size: 1.5rem;
+            box-shadow: var(--shadow-lg);
+            transition: var(--transition);
+        }
+
+        .video-card:hover .play-btn {
+            transform: scale(1.1);
+            background: white;
+        }
+
+        .video-info {
+            padding: 1rem;
+        }
+
+        .video-info h4 {
+            font-size: 0.95rem;
+            color: var(--gray-800);
+            margin-bottom: 0.5rem;
+            line-height: 1.4;
+        }
+
+        .video-info p {
+            font-size: 0.8rem;
+            color: var(--gray-500);
+            margin-bottom: 0.75rem;
+        }
+
+        .video-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .video-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Quiz Section */
+        .quiz-section {
+            background: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .quiz-section h3 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .quiz-section h3 i {
+            color: var(--accent);
+        }
+
+        .quiz-intro {
+            color: var(--gray-600);
+            margin-bottom: 1.5rem;
+        }
+
+        .quiz-progress {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: var(--gray-50);
+            border-radius: 8px;
+        }
+
+        .quiz-progress-bar {
+            flex: 1;
+            height: 8px;
+            background: var(--gray-200);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .quiz-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 4px;
+            transition: width 0.4s ease;
+        }
+
+        .quiz-progress-text {
+            font-size: 0.875rem;
+            color: var(--gray-600);
+            white-space: nowrap;
+        }
+
+        .quiz-question {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .quiz-question.active {
+            display: block;
+        }
+
+        .question-number {
+            font-size: 0.75rem;
+            color: var(--primary);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            color: var(--gray-900);
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .quiz-option {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.25rem;
+            border: 2px solid var(--gray-200);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            background: white;
+        }
+
+        .quiz-option:hover {
+            border-color: var(--primary-light);
+            background: var(--gray-50);
+        }
+
+        .quiz-option.selected {
+            border-color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .quiz-option.correct {
+            border-color: var(--success);
+            background: #d1fae5;
+        }
+
+        .quiz-option.incorrect {
+            border-color: var(--danger);
+            background: #fee2e2;
+        }
+
+        .quiz-option input {
+            display: none;
+        }
+
+        .option-marker {
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--gray-300);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--gray-500);
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+
+        .quiz-option.selected .option-marker {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: white;
+        }
+
+        .quiz-option.correct .option-marker {
+            border-color: var(--success);
+            background: var(--success);
+            color: white;
+        }
+
+        .quiz-option.incorrect .option-marker {
+            border-color: var(--danger);
+            background: var(--danger);
+            color: white;
+        }
+
+        .option-text {
+            flex: 1;
+            font-size: 0.95rem;
+            color: var(--gray-700);
+        }
+
+        .quiz-feedback {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        .quiz-feedback.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .quiz-feedback.correct {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .quiz-feedback.incorrect {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .quiz-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-secondary {
+            background: var(--gray-200);
+            color: var(--gray-700);
+        }
+
+        .btn-secondary:hover {
+            background: var(--gray-300);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .quiz-results {
+            text-align: center;
+            padding: 2rem;
+            display: none;
+        }
+
+        .quiz-results.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .results-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin: 0 auto 1.5rem;
+        }
+
+        .results-icon.excellent {
+            background: #d1fae5;
+            color: var(--success);
+        }
+
+        .results-icon.good {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .results-icon.needs-work {
+            background: #fef3c7;
+            color: var(--warning);
+        }
+
+        .results-score {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 0.5rem;
+        }
+
+        .results-message {
+            font-size: 1.1rem;
+            color: var(--gray-600);
+            margin-bottom: 2rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--gray-900);
+            color: var(--gray-400);
+            padding: 3rem 2rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h4 {
+            color: white;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: var(--gray-400);
+            text-decoration: none;
+            font-size: 0.875rem;
+            transition: var(--transition);
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 2rem auto 0;
+            padding-top: 2rem;
+            border-top: 1px solid var(--gray-700);
+            text-align: center;
+            font-size: 0.875rem;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                padding: 1rem;
+            }
+
+            .logo-text h1 {
+                font-size: 1.25rem;
+            }
+
+            .search-box {
+                display: none;
+            }
+
+            .mobile-menu-toggle {
+                display: block;
+            }
+
+            .nav-container {
+                padding: 0 1rem;
+            }
+
+            .nav-links a {
+                padding: 0.875rem 1rem;
+                font-size: 0.8rem;
+            }
+
+            main {
+                padding: 1rem;
+            }
+
+            .welcome-section {
+                padding: 2rem 1.5rem;
+            }
+
+            .welcome-section h2 {
+                font-size: 1.5rem;
+            }
+
+            .content-header,
+            .article-content,
+            .video-section,
+            .quiz-section {
+                padding: 1.5rem;
+            }
+
+            .content-tabs {
+                gap: 0;
+            }
+
+            .content-tab {
+                padding: 0.75rem 1rem;
+            }
+
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Scroll to top button */
+        .scroll-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.25rem;
+            cursor: pointer;
+            box-shadow: var(--shadow-lg);
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 999;
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-top:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-book-open"></i>
+                <div class="logo-text">
+                    <h1>Digital Library</h1>
+                    <span>Information Management</span>
+                </div>
+            </div>
+            <div class="header-actions">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search topics..." id="searchInput">
+                </div>
+                <div class="progress-tracker">
+                    <i class="fas fa-trophy"></i>
+                    <span>Progress: <strong id="overallProgress">0%</strong></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <ul class="nav-links">
+                <li><a href="#" class="active" data-section="home"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="#" data-section="isr"><i class="fas fa-database"></i> IS&R</a></li>
+                <li><a href="#" data-section="types"><i class="fas fa-sitemap"></i> Types of IS</a></li>
+                <li><a href="#" data-section="tools"><i class="fas fa-tools"></i> Tools & Tech</a></li>
+                <li><a href="#" data-section="quality"><i class="fas fa-chart-line"></i> Data Quality</a></li>
+                <li><a href="#" data-section="governance"><i class="fas fa-shield-alt"></i> Governance</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Home Section -->
+        <section id="home" class="content-section active">
+            <div class="welcome-section">
+                <div class="welcome-content">
+                    <h2>Welcome to Information Management</h2>
+                    <p>Explore the foundations of how organizations collect, store, organize, and govern information. This digital library provides comprehensive learning materials, educational videos, and interactive quizzes to test your knowledge.</p>
+                    <div class="quick-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">5</div>
+                            <div class="stat-label">Topics</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">15+</div>
+                            <div class="stat-label">Videos</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">25</div>
+                            <div class="stat-label">Quiz Questions</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="font-family: 'Merriweather', serif; font-size: 1.3rem; margin-bottom: 1.5rem; color: var(--gray-800);">
+                <i class="fas fa-book" style="color: var(--primary); margin-right: 0.5rem;"></i>
+                Explore Topics
+            </h3>
+
+            <div class="topics-grid">
+                <div class="topic-card" data-topic="isr">
+                    <div class="topic-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h3>Information Storage & Retrieval</h3>
+                    <p>Learn about databases, indexing, search algorithms, and how information is organized for efficient access.</p>
+                    <div class="topic-meta">
+                        <span><i class="fas fa-clock"></i> 25 min read</span>
+                        <span><i class="fas fa-video"></i> 3 videos</span>
+                    </div>
+                </div>
+
+                <div class="topic-card" data-topic="types">
+                    <div class="topic-icon">
+                        <i class="fas fa-sitemap"></i>
+                    </div>
+                    <h3>Types of Information Systems</h3>
+                    <p>Discover various information systems from TPS to EIS, and understand their roles in organizations.</p>
+                    <div class="topic-meta">
+                        <span><i class="fas fa-clock"></i> 20 min read</span>
+                        <span><i class="fas fa-video"></i> 3 videos</span>
+                    </div>
+                </div>
+
+                <div class="topic-card" data-topic="tools">
+                    <div class="topic-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>Tools & Technologies</h3>
+                    <p>Explore modern tools including databases, cloud computing, data analytics, and emerging technologies.</p>
+                    <div class="topic-meta">
+                        <span><i class="fas fa-clock"></i> 30 min read</span>
+                        <span><i class="fas fa-video"></i> 3 videos</span>
+                    </div>
+                </div>
+
+                <div class="topic-card" data-topic="quality">
+                    <div class="topic-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Data Quality Issues</h3>
+                    <p>Understand common data quality challenges and learn strategies to maintain accurate, reliable data.</p>
+                    <div class="topic-meta">
+                        <span><i class="fas fa-clock"></i> 20 min read</span>
+                        <span><i class="fas fa-video"></i> 3 videos</span>
+                    </div>
+                </div>
+
+                <div class="topic-card" data-topic="governance">
+                    <div class="topic-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Information Governance</h3>
+                    <p>Learn about policies, compliance, security frameworks, and best practices for managing information assets.</p>
+                    <div class="topic-meta">
+                        <span><i class="fas fa-clock"></i> 25 min read</span>
+                        <span><i class="fas fa-video"></i> 3 videos</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Topic 1: Information Storage & Retrieval -->
+        <section id="isr" class="content-section">
+            <div class="content-header">
+                <div class="breadcrumb">
+                    <a href="#" data-section="home">Home</a>
+                    <i class="fas fa-chevron-right"></i>
+                    <span>Information Storage & Retrieval</span>
+                </div>
+                <div class="content-title">
+                    <div class="icon-wrapper" style="background: linear-gradient(135deg, #3b82f6, #1d4ed8);">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h2>Information Storage & Retrieval</h2>
+                </div>
+                <p class="content-description">
+                    Understanding how information is stored, organized, indexed, and retrieved is fundamental to information management. This topic covers databases, search mechanisms, indexing languages, and modern retrieval systems.
+                </p>
+            </div>
+
+            <div class="content-tabs">
+                <button class="content-tab active" data-tab="isr-learn">
+                    <i class="fas fa-book-reader"></i> Learn
+                </button>
+                <button class="content-tab" data-tab="isr-videos">
+                    <i class="fas fa-video"></i> Videos
+                </button>
+                <button class="content-tab" data-tab="isr-quiz">
+                    <i class="fas fa-question-circle"></i> Quiz
+                </button>
+            </div>
+
+            <!-- Learn Tab -->
+            <div id="isr-learn" class="tab-content active">
+                <div class="article-content">
+                    <h3>What is Information Storage & Retrieval?</h3>
+                    <p><strong>Information Storage and Retrieval (IS&R)</strong> refers to the systematic processes involved in collecting, storing, organizing, and accessing information efficiently. It forms the backbone of modern information systems, enabling organizations to manage vast amounts of data and retrieve relevant information when needed.</p>
+                    
+                    <p>The field encompasses both the technical infrastructure (databases, servers, storage media) and the methodologies (indexing, classification, search algorithms) that make information accessible.</p>
+
+                    <div class="highlight-box">
+                        <h4><i class="fas fa-lightbulb"></i> Key Concept</h4>
+                        <p>The goal of IS&R is to ensure that the right information reaches the right person at the right time in the right format.</p>
+                    </div>
+
+                    <h3>Core Components of IS&R</h3>
+                    
+                    <h4>1. Storage Systems</h4>
+                    <p>Information can be stored using various technologies:</p>
+                    <ul>
+                        <li><strong>Relational Databases:</strong> Store structured data in tables with rows and columns (e.g., MySQL, PostgreSQL, Oracle)</li>
+                        <li><strong>NoSQL Databases:</strong> Handle unstructured or semi-structured data (e.g., MongoDB, Cassandra)</li>
+                        <li><strong>Data Warehouses:</strong> Centralized repositories optimized for analytical queries</li>
+                        <li><strong>Cloud Storage:</strong> Scalable, on-demand storage services (e.g., AWS S3, Azure Blob Storage)</li>
+                        <li><strong>Distributed File Systems:</strong> Store data across multiple servers for reliability and performance</li>
+                    </ul>
+
+                    <h4>2. Indexing and Classification</h4>
+                    <p>Indexing creates structured references to information, enabling faster retrieval. Key concepts include:</p>
+                    
+                    <div class="key-terms">
+                        <dl class="term-card">
+                            <dt>Controlled Vocabulary</dt>
+                            <dd>A standardized set of terms used for indexing and retrieval consistency.</dd>
+                        </dl>
+                        <dl class="term-card">
+                            <dt>Thesaurus</dt>
+                            <dd>A reference tool showing relationships between terms (broader, narrower, related).</dd>
+                        </dl>
+                        <dl class="term-card">
+                            <dt>Metadata</dt>
+                            <dd>Data about data—describes content, context, and structure of information.</dd>
+                        </dl>
+                        <dl class="term-card">
+                            <dt>Classification Scheme</dt>
+                            <dd>Systematic arrangement of subjects (e.g., Dewey Decimal, Library of Congress).</dd>
+                        </dl>
+                    </div>
+
+                    <h4>3. Retrieval Methods</h4>
+                    <p>Information retrieval involves finding relevant documents or data in response to a query:</p>
+                    <ul>
+                        <li><strong>Boolean Search:</strong> Uses AND, OR, NOT operators to combine search terms</li>
+                        <li><strong>Natural Language Processing:</strong> Understands queries in everyday language</li>
+                        <li><strong>Semantic Search:</strong> Considers meaning and context, not just keywords</li>
+                        <li><strong>Faceted Search:</strong> Allows filtering results by multiple dimensions</li>
+                    </ul>
+
+                    <h3>Evaluating Retrieval Systems</h3>
+                    <p>The effectiveness of retrieval systems is measured using two key metrics:</p>
+                    
+                    <div class="highlight-box success">
+                        <h4><i class="fas fa-bullseye"></i> Precision</h4>
+                        <p>The proportion of retrieved documents that are actually relevant. High precision means fewer irrelevant results.</p>
+                    </div>
+
+                    <div class="highlight-box">
+                        <h4><i class="fas fa-expand-arrows-alt"></i> Recall</h4>
+                        <p>The proportion of all relevant documents that were retrieved. High recall means finding most relevant items.</p>
+                    </div>
+
+                    <p>There's often a trade-off between precision and recall—broadening a search increases recall but may decrease precision.</p>
+
+                    <h3>Modern IS&R Trends</h3>
+                    <ul>
+                        <li><strong>AI-Powered Search:</strong> Machine learning improves search relevance over time</li>
+                        <li><strong>Knowledge Graphs:</strong> Connect entities and relationships for richer understanding</li>
+                        <li><strong>Voice Search:</strong> Natural language queries via voice assistants</li>
+                        <li><strong>Federated Search:</strong> Query multiple databases simultaneously</li>
+                        <li><strong>Real-time Indexing:</strong> Immediate availability of new information</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Videos Tab -->
+            <div id="isr-videos" class="tab-content">
+                <div class="video-section">
+                    <h3><i class="fab fa-youtube"></i> Educational Videos</h3>
+                    <div class="video-grid">
+                        <div class="video-card">
+                            <div class="video-thumbnail">
+                                <img src="[img.youtube.com](https://img.youtube.com/vi/E9AgJnsEvG4/maxresdefault.jpg)" alt="Information Retrieval">
+                                <div class="play-btn"><i class="fas fa-play"></i></div>
+                            </div>
+                            <div class="video-info">
+                                <h4>Introduction to Information Retrieval</h4>
+                                <p>Stanford University - Comprehensive overview of IR fundamentals</p>
+                                <a href="[youtube.com](https://www.youtube.com/watch?v=E9AgJnsEvG4)" target="_blank" class="video-link">
+                                    <i class="fas fa-external-link-alt"></i> Watch on YouTube
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="video-card">
+                            <div class="video-thumbnail">
+                                <img src="[img.youtube.com](https://img.youtube.com/vi/7Hqf4t8CJLo/maxresdefault.jpg)" alt="Database Management">
+                                <div class="play-btn"><i class="fas fa-play"></i></div>
+                            </div>
+                            <div class="video-info">
+                                <h4>Database Management Systems Explained</h4>
+                                <p>Learn how databases store and manage information</p>
+                                <a href="[youtube.com](https://www.youtube.com/watch?v=7Hqf4t8CJLo)" target="_blank" class="video-link">
+                                    <i class="fas fa-external-link-alt"></i> Watch on YouTube
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="video-card">
+                            <div class="video-thumbnail">
+                                <img src="[img.youtube.com](https://img.youtube.com/vi/QUNtEOv6fSc/maxresdefault.jpg)" alt="Search Algorithms">
+                                <div class="play-btn"><i class="fas fa-play"></i></div>
+                            </div>
+                            <div class="video-info">
+                                <h4>How Search Engines Work</h4>
+                                <p>Understanding indexing, crawling, and ranking algorithms</p>
+                                <a href="[youtube.com](https://www.youtube.com/watch?v=QUNtEOv6fSc)" target="_blank" class="video-link">
+                                    <i class="fas fa-external-link-alt"></i> Watch on YouTube
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Tab -->
+            <div id="isr-quiz" class="tab-content">
+                <div class="quiz-section" data-quiz="isr">
+                    <h3><i class="fas fa-brain"></i> Test Your Knowledge</h3>
+                    <p class="quiz-intro">Answer these questions to check your understanding of Information Storage & Retrieval concepts.</p>
+                    
+                    <div class="quiz-progress">
+                        <div class="quiz-progress-bar">
+                            <div class="quiz-progress-fill" style="width: 0%"></div>
+                        </div>
+                        <span class="quiz-progress-text">Question 1 of 5</span>
+                    </div>
+
+                    <div class="quiz-container">
+                        <!-- Question 1 -->
+                        <div class="quiz-question active" data-question="1">
+                            <div class="question-number">Question 1</div>
+                            <div class="question-text">Which metric measures the proportion of retrieved documents that are actually relevant?</div>
+                            <div class="quiz-options">
+                                <label class="quiz-option">
+                                    <input type="radio" name="isr-q1" value="a">
+                                    <span class="option-marker">A</span>
+                                    <span class="option-text">Recall</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="isr-q1" value="b">
+                                    <span class="option-marker">B</span>
+                                    <span class="option-text">Precision</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="isr-q1" value="c">
+                                    <span class="option-marker">C</span>
+                                    <span class="option-text">Accuracy</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="isr-q1" value="d">
+                                    <span class="option-marker">D</span>
+                                    <span class="option-text">Coverage</span>
+                                </label>
+                            </div>
+                            <div class="quiz-feedback"></div>
+                            <div class="quiz-actions">
+                                <button class="btn btn-primary check-answer">Check Answer</button>
+                                <button class="btn btn-secondary next-question" disabled>Next Question</button>
+                            </div>
+                        </div>
+
+                        <!-- Question 2 -->
+                        <div class="quiz-question" data-question="2">
+                            <div class="question-number">Question 2</div>
+                            <div class="question-text">What type of database is best suited for handling unstructured data?</div>
+                            <div class="quiz-options">
+                                <label class="quiz-option">
+                                    <input type="radio" name="isr-q2" value="a">
+                                    <span class="option-marker">A</span>
+                                    <span class="option-text">Relational Database</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="isr-q2" value="b">
+                                    <span class="option-marker">B</span>
+                                    <span class="option-text">NoSQL Database</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="isr-q2" value="c">
+                                    <span class="option-marker">C</span>
+                                    <span class="option-text">Spreadsheet</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="isr-q2" value="d">
+                                    <span class="option-marker">D</span>
+                                    <span class="option-text">Flat File</span>
+                                </label>
+                            </div>
+                            <div class="quiz-feedback"></div>
+                            <div class="quiz-actions">
+                                <button class="btn btn-primary check-answer">Check Answer</button>
+                                <button class="btn btn-secondary next-question" disabled>Next Question</button>
+                            </div>
+                        </div>
+
+                        <!-- Question 3 -->
+                        <div class="quiz-question" data-question="3">
+                            <div class="question-number">Question 3</div>
+                            <div class="question-text">What is metadata?</div>
+                            <div class="quiz-options">
+                                <label class="quiz-option">
+                                    <input type="radio" name="isr-q3" value="a">
+                                    <span class="option-marker">A</span>
+                                    <span class="option-text">The main content of a document</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="isr-q3" value="b">
+                                    <span class="option-marker">B</span>
+                                    <span class="option-text">Data about data—describes content, context, and structure</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="isr-q3" value="c">
+                                    <span class="option-marker">C</span>
+                                    <span class="option-text">A type of database</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="isr-q3" value="d">
+                                    <span class="option-marker">D</span>
+                                    <span class="option-text">A search algorithm</span>
+                                </label>
+                            </div>
+                            <div class="quiz-feedback"></div>
+                            <div class="quiz-actions">
+                                <button class="btn btn-primary check-answer">Check Answer</button>
+                                <button class="btn btn-secondary next-question" disabled>Next Question</button>
+                            </div>
+                        </div>
+
+                        <!-- Question 4 -->
+                        <div class="quiz-question" data-question="4">
+                            <div class="question-number">Question 4</div>
+                            <div class="question-text">Which classification system is commonly used in public libraries?</div>
+                            <div class="quiz-options">
+                                <label class="quiz-option">
+                                    <input type="radio" name="isr-q4" value="a">
+                                    <span class="option-marker">A</span>
+                                    <span class="option-text">Dewey Decimal Classification</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="isr-q4" value="b">
+                                    <span class="option-marker">B</span>
+                                    <span class="option-text">Binary Classification</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="isr-q4" value="c">
+                                    <span class="option-marker">C</span>
+                                    <span class="option-text">Boolean Classification</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="isr-q4" value="d">
+                                    <span class="option-marker">D</span>
+                                    <span class="option-text">Sequential Classification</span>
+                                </label>
+                            </div>
+                            <div class="quiz-feedback"></div>
+                            <div class="quiz-actions">
+                                <button class="btn btn-primary check-answer">Check Answer</button>
+                                <button class="btn btn-secondary next-question" disabled>Next Question</button>
+                            </div>
+                        </div>
+
+                        <!-- Question 5 -->
+                        <div class="quiz-question" data-question="5">
+                            <div class="question-number">Question 5</div>
+                            <div class="question-text">What does Boolean search use to combine search terms?</div>
+                            <div class="quiz-options">
+                                <label class="quiz-option">
+                                    <input type="radio" name="isr-q5" value="a">
+                                    <span class="option-marker">A</span>
+                                    <span class="option-text">Mathematical formulas</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="isr-q5" value="b">
+                                    <span class="option-marker">B</span>
+                                    <span class="option-text">Machine learning</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="isr-q5" value="c">
+                                    <span class="option-marker">C</span>
+                                    <span class="option-text">AND, OR, NOT operators</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="isr-q5" value="d">
+                                    <span class="option-marker">D</span>
+                                    <span class="option-text">Natural language only</span>
+                                </label>
+                            </div>
+                            <div class="quiz-feedback"></div>
+                            <div class="quiz-actions">
+                                <button class="btn btn-primary check-answer">Check Answer</button>
+                                <button class="btn btn-primary finish-quiz" style="display: none;">See Results</button>
+                            </div>
+                        </div>
+
+                        <!-- Results -->
+                        <div class="quiz-results">
+                            <div class="results-icon">
+                                <i class="fas fa-trophy"></i>
+                            </div>
+                            <div class="results-score">0/5</div>
+                            <div class="results-message">Keep learning!</div>
+                            <button class="btn btn-primary retry-quiz">Try Again</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Topic 2: Types of Information Systems -->
+        <section id="types" class="content-section">
+            <div class="content-header">
+                <div class="breadcrumb">
+                    <a href="#" data-section="home">Home</a>
+                    <i class="fas fa-chevron-right"></i>
+                    <span>Types of Information Systems</span>
+                </div>
+                <div class="content-title">
+                    <div class="icon-wrapper" style="background: linear-gradient(135deg, #8b5cf6, #6d28d9);">
+                        <i class="fas fa-sitemap"></i>
+                    </div>
+                    <h2>Types of Information Systems</h2>
+                </div>
+                <p class="content-description">
+                    Organizations rely on various types of information systems to support different levels of decision-making and operations. Understanding these systems helps in selecting and implementing the right solutions for specific business needs.
+                </p>
+            </div>
+
+            <div class="content-tabs">
+                <button class="content-tab active" data-tab="types-learn">
+                    <i class="fas fa-book-reader"></i> Learn
+                </button>
+                <button class="content-tab" data-tab="types-videos">
+                    <i class="fas fa-video"></i> Videos
+                </button>
+                <button class="content-tab" data-tab="types-quiz">
+                    <i class="fas fa-question-circle"></i> Quiz
+                </button>
+            </div>
+
+            <div id="types-learn" class="tab-content active">
+                <div class="article-content">
+                    <h3>Understanding Information Systems</h3>
+                    <p>An <strong>information system (IS)</strong> is a set of interconnected components that collect, process, store, and distribute information to support decision-making, coordination, control, analysis, and visualization in an organization. These systems integrate hardware, software, data, people, and procedures.</p>
+
+                    <div class="highlight-box">
+                        <h4><i class="fas fa-layer-group"></i> The IS Pyramid</h4>
+                        <p>Information systems are often visualized as a pyramid, with operational systems at the base supporting day-to-day transactions, and strategic systems at the top supporting executive decisions.</p>
+                    </div>
+
+                    <h3>Transaction Processing Systems (TPS)</h3>
+                    <p>TPS handle the routine, day-to-day transactions essential to business operations. They are the foundation of organizational information systems.</p>
+                    <ul>
+                        <li><strong>Examples:</strong> Point-of-sale systems, payroll processing, order entry, reservation systems</li>
+                        <li><strong>Characteristics:</strong> High volume, repetitive, structured data, real-time or batch processing</li>
+                        <li><strong>Users:</strong> Operational staff, frontline workers</li>
+                    </ul>
+
+                    <h3>Management Information Systems (MIS)</h3>
+                    <p>MIS provide middle managers with reports and summaries based on data from TPS, supporting tactical decision-making.</p>
+                    <ul>
+                        <li><strong>Examples:</strong> Sales reports, inventory summaries, budget analyses, performance dashboards</li>
+                        <li><strong>Characteristics:</strong> Periodic reports, summarized data, internal focus</li>
+                        <li><strong>Users:</strong> Middle managers, department heads</li>
+                    </ul>
+
+                    <h3>Decision Support Systems (DSS)</h3>
+                    <p>DSS help managers make non-routine decisions by providing interactive tools for data analysis and modeling.</p>
+                    <ul>
+                        <li><strong>Examples:</strong> Financial planning systems, production scheduling, what-if analysis tools</li>
+                        <li><strong>Characteristics:</strong> Interactive, flexible, user-controlled analysis, supports complex decisions</li>
+                        <li><strong>Users:</strong> Analysts, managers, planners</li>
+                    </ul>
+
+                    <div class="key-terms">
+                        <dl class="term-card">
+                            <dt>What-If Analysis</dt>
+                            <dd>Testing different scenarios to see potential outcomes of decisions.</dd>
+                        </dl>
+                        <dl class="term-card">
+                            <dt>Data Mining</dt>
+                            <dd>Discovering patterns and relationships in large datasets.</dd>
+                        </dl>
+                    </div>
+
+                    <h3>Executive Information Systems (EIS)</h3>
+                    <p>EIS (also called Executive Support Systems) provide top executives with easy access to strategic information for long-term planning.</p>
+                    <ul>
+                        <li><strong>Examples:</strong> Key performance indicator dashboards, competitive intelligence reports, strategic planning tools</li>
+                        <li><strong>Characteristics:</strong> Highly visual, drill-down capabilities, external data integration, trend analysis</li>
+                        <li><strong>Users:</strong> Senior executives, board members</li>
+                    </ul>
+
+                    <h3>Enterprise Resource Planning (ERP) Systems</h3>
+                    <p>ERP systems integrate all core business processes into a single unified system, enabling seamless information flow across departments.</p>
+                    
+                    <div class="highlight-box success">
+                        <h4><i class="fas fa-puzzle-piece"></i> ERP Integration</h4>
+                        <p>ERP connects finance, HR, manufacturing, supply chain, sales, and more—ensuring everyone works with the same data. Popular examples include SAP, Oracle, and Microsoft Dynamics.</p>
+                    </div>
+
+                    <h3>Other Important Systems</h3>
+                    <h4>Knowledge Management Systems (KMS)</h4>
+                    <p>Capture, store, and share organizational knowledge and expertise. They include document repositories, expert locators, and collaboration tools.</p>
+
+                    <h4>Customer Relationship Management (CRM)</h4>
+                    <p>Manage interactions with customers and prospects, tracking sales, marketing, and customer service activities.</p>
+
+                    <h4>Supply Chain Management (SCM)</h4>
+                    <p>Coordinate the flow of goods, information, and finances from raw materials to end customers.</p>
+
+                    <h3>Comparing Information Systems</h3>
+                    <table style="width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.9rem;">
+                        <thead>
+                            <tr style="background: var(--gray-100);">
+                                <th style="padding: 0.75rem; text-align: left; border-bottom: 2px solid var(--gray-300);">System Type</th>
+                                <th style="padding: 0.75rem; text-align: left; border-bottom: 2px solid var(--gray-300);">Primary Users</th>
+                                <th style="padding: 0.75rem; text-align: left; border-bottom: 2px solid var(--gray-300);">Purpose</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="padding: 0.75rem; border-bottom: 1px solid var(--gray-200);">TPS</td>
+                                <td style="padding: 0.75rem; border-bottom: 1px solid var(--gray-200);">Operational Staff</td>
+                                <td style="padding: 0.75rem; border-bottom: 1px solid var(--gray-200);">Process daily transactions</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 0.75rem; border-bottom: 1px solid var(--gray-200);">MIS</td>
+                                <td style="padding: 0.75rem; border-bottom: 1px solid var(--gray-200);">Middle Managers</td>
+                                <td style="padding: 0.75rem; border-bottom: 1px solid var(--gray-200);">Monitor and report performance</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 0.75rem; border-bottom: 1px solid var(--gray-200);">DSS</td>
+                                <td style="padding: 0.75rem; border-bottom: 1px solid var(--gray-200);">Analysts & Managers</td>
+                                <td style="padding: 0.75rem; border-bottom: 1px solid var(--gray-200);">Support complex decisions</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 0.75rem; border-bottom: 1px solid var(--gray-200);">EIS</td>
+                                <td style="padding: 0.75rem; border-bottom: 1px solid var(--gray-200);">Executives</td>
+                                <td style="padding: 0.75rem; border-bottom: 1px solid var(--gray-200);">Strategic planning & oversight</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 0.75rem;">ERP</td>
+                                <td style="padding: 0.75rem;">All Levels</td>
+                                <td style="padding: 0.75rem;">Integrate enterprise processes</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="types-videos" class="tab-content">
+                <div class="video-section">
+                    <h3><i class="fab fa-youtube"></i> Educational Videos</h3>
+                    <div class="video-grid">
+                        <div class="video-card">
+                            <div class="video-thumbnail">
+                                <img src="[img.youtube.com](https://img.youtube.com/vi/Qujsd4vkqFI/maxresdefault.jpg)" alt="Types of Information Systems">
+                                <div class="play-btn"><i class="fas fa-play"></i></div>
+                            </div>
+                            <div class="video-info">
+                                <h4>Types of Information Systems</h4>
+                                <p>Comprehensive overview of TPS, MIS, DSS, and EIS</p>
+                                <a href="[youtube.com](https://www.youtube.com/watch?v=Qujsd4vkqFI)" target="_blank" class="video-link">
+                                    <i class="fas fa-external-link-alt"></i> Watch on YouTube
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="video-card">
+                            <div class="video-thumbnail">
+                                <img src="[img.youtube.com](https://img.youtube.com/vi/E_FPgKBnJQg/maxresdefault.jpg)" alt="ERP Systems">
+                                <div class="play-btn"><i class="fas fa-play"></i></div>
+                            </div>
+                            <div class="video-info">
+                                <h4>What is ERP? (Enterprise Resource Planning)</h4>
+                                <p>Understanding how ERP integrates business processes</p>
+                                <a href="[youtube.com](https://www.youtube.com/watch?v=E_FPgKBnJQg)" target="_blank" class="video-link">
+                                    <i class="fas fa-external-link-alt"></i> Watch on YouTube
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="video-card">
+                            <div class="video-thumbnail">
+                                <img src="[img.youtube.com](https://img.youtube.com/vi/qO_uLnq5K8Y/maxresdefault.jpg)" alt="MIS vs DSS">
+                                <div class="play-btn"><i class="fas fa-play"></i></div>
+                            </div>
+                            <div class="video-info">
+                                <h4>MIS vs DSS: Key Differences</h4>
+                                <p>Comparing management and decision support systems</p>
+                                <a href="[youtube.com](https://www.youtube.com/watch?v=qO_uLnq5K8Y)" target="_blank" class="video-link">
+                                    <i class="fas fa-external-link-alt"></i> Watch on YouTube
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="types-quiz" class="tab-content">
+                <div class="quiz-section" data-quiz="types">
+                    <h3><i class="fas fa-brain"></i> Test Your Knowledge</h3>
+                    <p class="quiz-intro">Answer these questions to check your understanding of different types of information systems.</p>
+                    
+                    <div class="quiz-progress">
+                        <div class="quiz-progress-bar">
+                            <div class="quiz-progress-fill" style="width: 0%"></div>
+                        </div>
+                        <span class="quiz-progress-text">Question 1 of 5</span>
+                    </div>
+
+                    <div class="quiz-container">
+                        <div class="quiz-question active" data-question="1">
+                            <div class="question-number">Question 1</div>
+                            <div class="question-text">Which type of information system handles day-to-day transactions like sales and payroll?</div>
+                            <div class="quiz-options">
+                                <label class="quiz-option">
+                                    <input type="radio" name="types-q1" value="a">
+                                    <span class="option-marker">A</span>
+                                    <span class="option-text">Decision Support System (DSS)</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="types-q1" value="b">
+                                    <span class="option-marker">B</span>
+                                    <span class="option-text">Transaction Processing System (TPS)</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="types-q1" value="c">
+                                    <span class="option-marker">C</span>
+                                    <span class="option-text">Executive Information System (EIS)</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="types-q1" value="d">
+                                    <span class="option-marker">D</span>
+                                    <span class="option-text">Knowledge Management System (KMS)</span>
+                                </label>
+                            </div>
+                            <div class="quiz-feedback"></div>
+                            <div class="quiz-actions">
+                                <button class="btn btn-primary check-answer">Check Answer</button>
+                                <button class="btn btn-secondary next-question" disabled>Next Question</button>
+                            </div>
+                        </div>
+
+                        <div class="quiz-question" data-question="2">
+                            <div class="question-number">Question 2</div>
+                            <div class="question-text">Who are the primary users of Executive Information Systems (EIS)?</div>
+                            <div class="quiz-options">
+                                <label class="quiz-option">
+                                    <input type="radio" name="types-q2" value="a">
+                                    <span class="option-marker">A</span>
+                                    <span class="option-text">Frontline employees</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="types-q2" value="b">
+                                    <span class="option-marker">B</span>
+                                    <span class="option-text">Middle managers</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="types-q2" value="c">
+                                    <span class="option-marker">C</span>
+                                    <span class="option-text">Senior executives and board members</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="types-q2" value="d">
+                                    <span class="option-marker">D</span>
+                                    <span class="option-text">IT technicians</span>
+                                </label>
+                            </div>
+                            <div class="quiz-feedback"></div>
+                            <div class="quiz-actions">
+                                <button class="btn btn-primary check-answer">Check Answer</button>
+                                <button class="btn btn-secondary next-question" disabled>Next Question</button>
+                            </div>
+                        </div>
+
+                        <div class="quiz-question" data-question="3">
+                            <div class="question-number">Question 3</div>
+                            <div class="question-text">What is the main purpose of an ERP system?</div>
+                            <div class="quiz-options">
+                                <label class="quiz-option">
+                                    <input type="radio" name="types-q3" value="a">
+                                    <span class="option-marker">A</span>
+                                    <span class="option-text">Process customer complaints</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="types-q3" value="b">
+                                    <span class="option-marker">B</span>
+                                    <span class="option-text">Integrate all core business processes into a unified system</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="types-q3" value="c">
+                                    <span class="option-marker">C</span>
+                                    <span class="option-text">Create websites</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="types-q3" value="d">
+                                    <span class="option-marker">D</span>
+                                    <span class="option-text">Manage social media</span>
+                                </label>
+                            </div>
+                            <div class="quiz-feedback"></div>
+                            <div class="quiz-actions">
+                                <button class="btn btn-primary check-answer">Check Answer</button>
+                                <button class="btn btn-secondary next-question" disabled>Next Question</button>
+                            </div>
+                        </div>
+
+                        <div class="quiz-question" data-question="4">
+                            <div class="question-number">Question 4</div>
+                            <div class="question-text">Which system supports what-if analysis for complex decisions?</div>
+                            <div class="quiz-options">
+                                <label class="quiz-option">
+                                    <input type="radio" name="types-q4" value="a">
+                                    <span class="option-marker">A</span>
+                                    <span class="option-text">Transaction Processing System</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="types-q4" value="b">
+                                    <span class="option-marker">B</span>
+                                    <span class="option-text">Decision Support System</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="types-q4" value="c">
+                                    <span class="option-marker">C</span>
+                                    <span class="option-text">Office Automation System</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="types-q4" value="d">
+                                    <span class="option-marker">D</span>
+                                    <span class="option-text">Word Processor</span>
+                                </label>
+                            </div>
+                            <div class="quiz-feedback"></div>
+                            <div class="quiz-actions">
+                                <button class="btn btn-primary check-answer">Check Answer</button>
+                                <button class="btn btn-secondary next-question" disabled>Next Question</button>
+                            </div>
+                        </div>
+
+                        <div class="quiz-question" data-question="5">
+                            <div class="question-number">Question 5</div>
+                            <div class="question-text">MIS primarily serves which level of management?</div>
+                            <div class="quiz-options">
+                                <label class="quiz-option">
+                                    <input type="radio" name="types-q5" value="a">
+                                    <span class="option-marker">A</span>
+                                    <span class="option-text">Operational staff</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="types-q5" value="b">
+                                    <span class="option-marker">B</span>
+                                    <span class="option-text">Middle managers</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="types-q5" value="c">
+                                    <span class="option-marker">C</span>
+                                    <span class="option-text">Top executives only</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="types-q5" value="d">
+                                    <span class="option-marker">D</span>
+                                    <span class="option-text">External customers</span>
+                                </label>
+                            </div>
+                            <div class="quiz-feedback"></div>
+                            <div class="quiz-actions">
+                                <button class="btn btn-primary check-answer">Check Answer</button>
+                                <button class="btn btn-primary finish-quiz" style="display: none;">See Results</button>
+                            </div>
+                        </div>
+
+                        <div class="quiz-results">
+                            <div class="results-icon">
+                                <i class="fas fa-trophy"></i>
+                            </div>
+                            <div class="results-score">0/5</div>
+                            <div class="results-message">Keep learning!</div>
+                            <button class="btn btn-primary retry-quiz">Try Again</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Topic 3: Tools & Technologies -->
+        <section id="tools" class="content-section">
+            <div class="content-header">
+                <div class="breadcrumb">
+                    <a href="#" data-section="home">Home</a>
+                    <i class="fas fa-chevron-right"></i>
+                    <span>Tools & Technologies</span>
+                </div>
+                <div class="content-title">
+                    <div class="icon-wrapper" style="background: linear-gradient(135deg, #10b981, #059669);">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h2>Tools & Technologies</h2>
+                </div>
+                <p class="content-description">
+                    Modern information management relies on a diverse ecosystem of tools and technologies. From databases and cloud platforms to analytics and AI, understanding these technologies is essential for effective information management.
+                </p>
+            </div>
+
+            <div class="content-tabs">
+                <button class="content-tab active" data-tab="tools-learn">
+                    <i class="fas fa-book-reader"></i> Learn
+                </button>
+                <button class="content-tab" data-tab="tools-videos">
+                    <i class="fas fa-video"></i> Videos
+                </button>
+                <button class="content-tab" data-tab="tools-quiz">
+                    <i class="fas fa-question-circle"></i> Quiz
+                </button>
+            </div>
+
+            <div id="tools-learn" class="tab-content active">
+                <div class="article-content">
+                    <h3>The Technology Stack for Information Management</h3>
+                    <p>Information management technologies can be organized into layers that work together to collect, store, process, and deliver information to users.</p>
+
+                    <h3>Database Technologies</h3>
+                    <h4>Relational Databases (RDBMS)</h4>
+                    <p>Store structured data in tables with defined relationships. Use SQL (Structured Query Language) for querying.</p>
+                    <ul>
+                        <li><strong>MySQL:</strong> Open-source, widely used for web applications</li>
+                        <li><strong>PostgreSQL:</strong> Advanced open-source database with strong compliance</li>
+                        <li><strong>Oracle Database:</strong> Enterprise-grade with extensive features</li>
+                        <li><strong>Microsoft SQL Server:</strong> Integrated with Microsoft ecosystem</li>
+                    </ul>
+
+                    <h4>NoSQL Databases</h4>
+                    <p>Handle unstructured, semi-structured, or rapidly changing data without fixed schemas.</p>
+                    
+                    <div class="key-terms">
+                        <dl class="term-card">
+                            <dt>Document Stores</dt>
+                            <dd>Store data as JSON-like documents (MongoDB, CouchDB)</dd>
+                        </dl>
+                        <dl class="term-card">
+                            <dt>Key-Value Stores</dt>
+                            <dd>Simple pairs for caching and sessions (Redis, DynamoDB)</dd>
+                        </dl>
+                        <dl class="term-card">
+                            <dt>Column-Family</dt>
+                            <dd>Optimized for big data analytics (Cassandra, HBase)</dd>
+                        </dl>
+                        <dl class="term-card">
+                            <dt>Graph Databases</dt>
+                            <dd>Model relationships between entities (Neo4j)</dd>
+                        </dl>
+                    </div>
+
+                    <h3>Cloud Computing Platforms</h3>
+                    <p>Cloud services provide scalable, on-demand computing resources without managing physical infrastructure.</p>
+
+                    <div class="highlight-box">
+                        <h4><i class="fas fa-cloud"></i> Major Cloud Providers</h4>
+                        <p><strong>AWS</strong> (Amazon Web Services), <strong>Microsoft Azure</strong>, and <strong>Google Cloud Platform</strong> offer comprehensive services including storage, databases, analytics, machine learning, and more.</p>
+                    </div>
+
+                    <h4>Cloud Service Models</h4>
+                    <ul>
+                        <li><strong>IaaS (Infrastructure as a Service):</strong> Virtual machines, storage, networks</li>
+                        <li><strong>PaaS (Platform as a Service):</strong> Development platforms, databases</li>
+                        <li><strong>SaaS (Software as a Service):</strong> Ready-to-use applications (Google Workspace, Salesforce)</li>
+                    </ul>
+
+                    <h3>Data Analytics Tools</h3>
+                    <h4>Business Intelligence (BI)</h4>
+                    <p>Transform raw data into actionable insights through visualization and reporting.</p>
+                    <ul>
+                        <li><strong>Tableau:</strong> Powerful data visualization and dashboards</li>
+                        <li><strong>Power BI:</strong> Microsoft's analytics service integrated with Office</li>
+                        <li><strong>Looker:</strong> Google's enterprise BI platform</li>
+                        <li><strong>QlikView/Qlik Sense:</strong> Associative analytics engine</li>
+                    </ul>
+
+                    <h4>Big Data Technologies</h4>
+                    <ul>
+                        <li><strong>Apache Hadoop:</strong> Distributed storage and processing framework</li>
+                        <li><strong>Apache Spark:</strong> Fast, unified analytics engine</li>
+                        <li><strong>Apache Kafka:</strong> Real-time data streaming platform</li>
+                    </ul>
+
+                    <h3>Content Management Systems (CMS)</h3>
+                    <p>Organize, store, and publish digital content without requiring technical expertise.</p>
+                    <ul>
+                        <li><strong>WordPress:</strong> Most popular web CMS</li>
+                        <li><strong>SharePoint:</strong> Enterprise document management and collaboration</li>
+                        <li><strong>Drupal:</strong> Flexible, scalable content platform</li>
+                        <li><strong>Confluence:</strong> Team collaboration and documentation</li>
+                    </ul>
+
+                    <h3>Emerging Technologies</h3>
+                    
+                    <div class="highlight-box success">
+                        <h4><i class="fas fa-robot"></i> Artificial Intelligence & Machine Learning</h4>
+                        <p>AI enhances information management through automated classification, intelligent search, predictive analytics, chatbots, and natural language processing.</p>
+                    </div>
+
+                    <h4>Other Emerging Trends</h4>
+                    <ul>
+                        <li><strong>Data Mesh:</strong> Decentralized data ownership by domain experts</li>
+                        <li><strong>Data Fabric:</strong> Unified data management across distributed environments</li>
+                        <li><strong>Blockchain:</strong> Immutable, distributed ledger for data integrity</li>
+                        <li><strong>Edge Computing:</strong> Processing data closer to its source</li>
+                        <li><strong>Data Lakehouse:</strong> Combines data lake flexibility with warehouse structure</li>
+                    </ul>
+
+                    <h3>Integration Technologies</h3>
+                    <p>Connect disparate systems and enable data flow across the organization.</p>
+                    <ul>
+                        <li><strong>APIs (Application Programming Interfaces):</strong> Enable systems to communicate</li>
+                        <li><strong>ETL Tools (Extract, Transform, Load):</strong> Move data between systems (Informatica, Talend)</li>
+                        <li><strong>iPaaS (Integration Platform as a Service):</strong> Cloud-based integration (MuleSoft, Dell Boomi)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div id="tools-videos" class="tab-content">
+                <div class="video-section">
+                    <h3><i class="fab fa-youtube"></i> Educational Videos</h3>
+                    <div class="video-grid">
+                        <div class="video-card">
+                            <div class="video-thumbnail">
+                                <img src="[img.youtube.com](https://img.youtube.com/vi/C00B1lS4vBc/maxresdefault.jpg)" alt="Cloud Computing">
+                                <div class="play-btn"><i class="fas fa-play"></i></div>
+                            </div>
+                            <div class="video-info">
+                                <h4>Cloud Computing Explained</h4>
+                                <p>Understanding IaaS, PaaS, and SaaS cloud models</p>
+                                <a href="[youtube.com](https://www.youtube.com/watch?v=C00B1lS4vBc)" target="_blank" class="video-link">
+                                    <i class="fas fa-external-link-alt"></i> Watch on YouTube
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="video-card">
+                            <div class="video-thumbnail">
+                                <img src="[img.youtube.com](https://img.youtube.com/vi/ByNA7qguQJo/maxresdefault.jpg)" alt="SQL vs NoSQL">
+                                <div class="play-btn"><i class="fas fa-play"></i></div>
+                            </div>
+                            <div class="video-info">
+                                <h4>SQL vs NoSQL Databases</h4>
+                                <p>When to use relational vs non-relational databases</p>
+                                <a href="[youtube.com](https://www.youtube.com/watch?v=ByNA7qguQJo)" target="_blank" class="video-link">
+                                    <i class="fas fa-external-link-alt"></i> Watch on YouTube
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="video-card">
+                            <div class="video-thumbnail">
+                                <img src="[img.youtube.com](https://img.youtube.com/vi/yZvFH7B6gKI/maxresdefault.jpg)" alt="Big Data">
+                                <div class="play-btn"><i class="fas fa-play"></i></div>
+                            </div>
+                            <div class="video-info">
+                                <h4>Big Data Tools: Hadoop & Spark</h4>
+                                <p>Introduction to big data processing frameworks</p>
+                                <a href="[youtube.com](https://www.youtube.com/watch?v=yZvFH7B6gKI)" target="_blank" class="video-link">
+                                    <i class="fas fa-external-link-alt"></i> Watch on YouTube
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tools-quiz" class="tab-content">
+                <div class="quiz-section" data-quiz="tools">
+                    <h3><i class="fas fa-brain"></i> Test Your Knowledge</h3>
+                    <p class="quiz-intro">Answer these questions to check your understanding of information management tools and technologies.</p>
+                    
+                    <div class="quiz-progress">
+                        <div class="quiz-progress-bar">
+                            <div class="quiz-progress-fill" style="width: 0%"></div>
+                        </div>
+                        <span class="quiz-progress-text">Question 1 of 5</span>
+                    </div>
+
+                    <div class="quiz-container">
+                        <div class="quiz-question active" data-question="1">
+                            <div class="question-number">Question 1</div>
+                            <div class="question-text">Which cloud service model provides ready-to-use applications like Google Workspace?</div>
+                            <div class="quiz-options">
+                                <label class="quiz-option">
+                                    <input type="radio" name="tools-q1" value="a">
+                                    <span class="option-marker">A</span>
+                                    <span class="option-text">IaaS (Infrastructure as a Service)</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="tools-q1" value="b">
+                                    <span class="option-marker">B</span>
+                                    <span class="option-text">PaaS (Platform as a Service)</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="tools-q1" value="c">
+                                    <span class="option-marker">C</span>
+                                    <span class="option-text">SaaS (Software as a Service)</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="tools-q1" value="d">
+                                    <span class="option-marker">D</span>
+                                    <span class="option-text">DaaS (Data as a Service)</span>
+                                </label>
+                            </div>
+                            <div class="quiz-feedback"></div>
+                            <div class="quiz-actions">
+                                <button class="btn btn-primary check-answer">Check Answer</button>
+                                <button class="btn btn-secondary next-question" disabled>Next Question</button>
+                            </div>
+                        </div>
+
+                        <div class="quiz-question" data-question="2">
+                            <div class="question-number">Question 2</div>
+                            <div class="question-text">MongoDB is an example of which type of database?</div>
+                            <div class="quiz-options">
+                                <label class="quiz-option">
+                                    <input type="radio" name="tools-q2" value="a">
+                                    <span class="option-marker">A</span>
+                                    <span class="option-text">Relational database</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="tools-q2" value="b">
+                                    <span class="option-marker">B</span>
+                                    <span class="option-text">Document-based NoSQL database</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="tools-q2" value="c">
+                                    <span class="option-marker">C</span>
+                                    <span class="option-text">Spreadsheet</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="tools-q2" value="d">
+                                    <span class="option-marker">D</span>
+                                    <span class="option-text">Flat file database</span>
+                                </label>
+                            </div>
+                            <div class="quiz-feedback"></div>
+                            <div class="quiz-actions">
+                                <button class="btn btn-primary check-answer">Check Answer</button>
+                                <button class="btn btn-secondary next-question" disabled>Next Question</button>
+                            </div>
+                        </div>
+
+                        <div class="quiz-question" data-question="3">
+                            <div class="question-number">Question 3</div>
+                            <div class="question-text">What does ETL stand for in data management?</div>
+                            <div class="quiz-options">
+                                <label class="quiz-option">
+                                    <input type="radio" name="tools-q3" value="a">
+                                    <span class="option-marker">A</span>
+                                    <span class="option-text">Evaluate, Test, Learn</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="tools-q3" value="b">
+                                    <span class="option-marker">B</span>
+                                    <span class="option-text">Extract, Transform, Load</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="tools-q3" value="c">
+                                    <span class="option-marker">C</span>
+                                    <span class="option-text">Enterprise Technology Layer</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="tools-q3" value="d">
+                                    <span class="option-marker">D</span>
+                                    <span class="option-text">External Transfer Link</span>
+                                </label>
+                            </div>
+                            <div class="quiz-feedback"></div>
+                            <div class="quiz-actions">
+                                <button class="btn btn-primary check-answer">Check Answer</button>
+                                <button class="btn btn-secondary next-question" disabled>Next Question</button>
+                            </div>
+                        </div>
+
+                        <div class="quiz-question" data-question="4">
+                            <div class="question-number">Question 4</div>
+                            <div class="question-text">Which tool is commonly used for data visualization and business intelligence?</div>
+                            <div class="quiz-options">
+                                <label class="quiz-option">
+                                    <input type="radio" name="tools-q4" value="a">
+                                    <span class="option-marker">A</span>
+                                    <span class="option-text">Apache Kafka</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="tools-q4" value="b">
+                                    <span class="option-marker">B</span>
+                                    <span class="option-text">Tableau</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="tools-q4" value="c">
+                                    <span class="option-marker">C</span>
+                                    <span class="option-text">Redis</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="tools-q4" value="d">
+                                    <span class="option-marker">D</span>
+                                    <span class="option-text">WordPress</span>
+                                </label>
+                            </div>
+                            <div class="quiz-feedback"></div>
+                            <div class="quiz-actions">
+                                <button class="btn btn-primary check-answer">Check Answer</button>
+                                <button class="btn btn-secondary next-question" disabled>Next Question</button>
+                            </div>
+                        </div>
+
+                        <div class="quiz-question" data-question="5">
+                            <div class="question-number">Question 5</div>
+                            <div class="question-text">What is Apache Spark primarily used for?</div>
+                            <div class="quiz-options">
+                                <label class="quiz-option">
+                                    <input type="radio" name="tools-q5" value="a">
+                                    <span class="option-marker">A</span>
+                                    <span class="option-text">Email management</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="tools-q5" value="b">
+                                    <span class="option-marker">B</span>
+                                    <span class="option-text">Fast, large-scale data processing and analytics</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="tools-q5" value="c">
+                                    <span class="option-marker">C</span>
+                                    <span class="option-text">Website hosting</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="tools-q5" value="d">
+                                    <span class="option-marker">D</span>
+                                    <span class="option-text">Video editing</span>
+                                </label>
+                            </div>
+                            <div class="quiz-feedback"></div>
+                            <div class="quiz-actions">
+                                <button class="btn btn-primary check-answer">Check Answer</button>
+                                <button class="btn btn-primary finish-quiz" style="display: none;">See Results</button>
+                            </div>
+                        </div>
+
+                        <div class="quiz-results">
+                            <div class="results-icon">
+                                <i class="fas fa-trophy"></i>
+                            </div>
+                            <div class="results-score">0/5</div>
+                            <div class="results-message">Keep learning!</div>
+                            <button class="btn btn-primary retry-quiz">Try Again</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Topic 4: Data Quality Issues -->
+        <section id="quality" class="content-section">
+            <div class="content-header">
+                <div class="breadcrumb">
+                    <a href="#" data-section="home">Home</a>
+                    <i class="fas fa-chevron-right"></i>
+                    <span>Data Quality Issues</span>
+                </div>
+                <div class="content-title">
+                    <div class="icon-wrapper" style="background: linear-gradient(135deg, #f59e0b, #d97706);">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h2>Data Quality Issues</h2>
+                </div>
+                <p class="content-description">
+                    Poor data quality costs organizations billions annually. Understanding common data quality issues and implementing strategies to maintain accurate, complete, and reliable data is crucial for effective information management.
+                </p>
+            </div>
+
+            <div class="content-tabs">
+                <button class="content-tab active" data-tab="quality-learn">
+                    <i class="fas fa-book-reader"></i> Learn
+                </button>
+                <button class="content-tab" data-tab="quality-videos">
+                    <i class="fas fa-video"></i> Videos
+                </button>
+                <button class="content-tab" data-tab="quality-quiz">
+                    <i class="fas fa-question-circle"></i> Quiz
+                </button>
+            </div>
+
+            <div id="quality-learn" class="tab-content active">
+                <div class="article-content">
+                    <h3>What is Data Quality?</h3>
+                    <p><strong>Data quality</strong> refers to the condition of data based on factors such as accuracy, completeness, consistency, reliability, and timeliness. High-quality data is fit for its intended uses in operations, decision-making, and planning.</p>
+
+                    <div class="highlight-box warning">
+                        <h4><i class="fas fa-exclamation-triangle"></i> The Cost of Poor Data Quality</h4>
+                        <p>Organizations lose an estimated 15-25% of revenue due to poor data quality. Bad data leads to incorrect decisions, operational inefficiencies, compliance violations, and damaged customer relationships.</p>
+                    </div>
+
+                    <h3>Dimensions of Data Quality</h3>
+                    <p>Data quality is typically measured across multiple dimensions:</p>
+
+                    <div class="key-terms">
+                        <dl class="term-card">
+                            <dt>Accuracy</dt>
+                            <dd>Data correctly represents the real-world entity or event it describes.</dd>
+                        </dl>
+                        <dl class="term-card">
+                            <dt>Completeness</dt>
+                            <dd>All required data values are present without missing information.</dd>
+                        </dl>
+                        <dl class="term-card">
+                            <dt>Consistency</dt>
+                            <dd>Data is uniform across different datasets and systems.</dd>
+                        </dl>
+                        <dl class="term-card">
+                            <dt>Timeliness</dt>
+                            <dd>Data is available when needed and reflects current state.</dd>
+                        </dl>
+                        <dl class="term-card">
+                            <dt>Validity</dt>
+                            <dd>Data conforms to defined formats, rules, and constraints.</dd>
+                        </dl>
+                        <dl class="term-card">
+                            <dt>Uniqueness</dt>
+                            <dd>Each record is unique without unwanted duplicates.</dd>
+                        </dl>
+                    </div>
+
+                    <h3>Common Data Quality Issues</h3>
+
+                    <h4>1. Inaccurate Data</h4>
+                    <ul>
+                        <li>Typos and data entry errors</li>
+                        <li>Outdated information (e.g., old addresses, phone numbers)</li>
+                        <li>Incorrect calculations or transformations</li>
+                        <li>Data corruption during transfer</li>
+                    </ul>
+
+                    <h4>2. Incomplete Data</h4>
+                    <ul>
+                        <li>Missing required fields</li>
+                        <li>Partial records or truncated values</li>
+                        <li>Gaps in time-series data</li>
+                        <li>Undocumented null values</li>
+                    </ul>
+
+                    <h4>3. Duplicate Data</h4>
+                    <ul>
+                        <li>Same entity entered multiple times</li>
+                        <li>Data merged without deduplication</li>
+                        <li>Inconsistent identifiers across systems</li>
+                    </ul>
+
+                    <h4>4. Inconsistent Data</h4>
+                    <ul>
+                        <li>Different formats (dates, phone numbers, currencies)</li>
+                        <li>Conflicting values across systems</li>
+                        <li>Non-standardized abbreviations and codes</li>
+                    </ul>
+
+                    <h3>The Four Vs of Big Data Quality</h3>
+                    <p>In big data environments, quality challenges are magnified:</p>
+                    <ul>
+                        <li><strong>Volume:</strong> Massive amounts of data make errors harder to detect</li>
+                        <li><strong>Velocity:</strong> Rapid data flow limits time for quality checks</li>
+                        <li><strong>Variety:</strong> Diverse data types and sources complicate standardization</li>
+                        <li><strong>Veracity:</strong> Uncertainty about data reliability and trustworthiness</li>
+                    </ul>
+
+                    <h3>Data Quality Management Strategies</h3>
+
+                    <div class="highlight-box success">
+                        <h4><i class="fas fa-check-circle"></i> Best Practices</h4>
+                        <p>Implement data quality at the source—preventing errors is more effective than correcting them later.</p>
+                    </div>
+
+                    <h4>Prevention Strategies</h4>
+                    <ul>
+                        <li>Input validation and constraints</li>
+                        <li>Standardized data entry forms</li>
+                        <li>Dropdown menus and controlled vocabularies</li>
+                        <li>Real-time validation rules</li>
+                        <li>Staff training on data entry standards</li>
+                    </ul>
+
+                    <h4>Detection Strategies</h4>
+                    <ul>
+                        <li>Data profiling and assessment</li>
+                        <li>Automated quality monitoring</li>
+                        <li>Regular data audits</li>
+                        <li>Anomaly detection algorithms</li>
+                        <li>Data quality dashboards and metrics</li>
+                    </ul>
+
+                    <h4>Correction Strategies</h4>
+                    <ul>
+                        <li>Data cleansing and standardization</li>
+                        <li>Deduplication and record matching</li>
+                        <li>Data enrichment from trusted sources</li>
+                        <li>Master Data Management (MDM)</li>
+                    </ul>
+
+                    <h3>Data Quality Tools</h3>
+                    <ul>
+                        <li><strong>Informatica Data Quality:</strong> Enterprise data cleansing and matching</li>
+                        <li><strong>Talend Data Quality:</strong> Open-source data profiling and cleansing</li>
+                        <li><strong>IBM InfoSphere:</strong> Comprehensive data quality suite</li>
+                        <li><strong>Microsoft DQS:</strong> Data Quality Services for SQL Server</li>
+                        <li><strong>Great Expectations:</strong> Python library for data validation</li>
+                    </ul>
+
+                    <h3>Establishing a Data Quality Culture</h3>
+                    <p>Technical solutions alone aren't enough. Organizations need:</p>
+                    <ul>
+                        <li>Clear data quality policies and standards</li>
+                        <li>Defined data ownership and accountability</li>
+                        <li>Quality metrics tied to performance goals</li>
+                        <li>Regular reporting on data quality status</li>
+                        <li>Continuous improvement processes</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div id="quality-videos" class="tab-content">
+                <div class="video-section">
+                    <h3><i class="fab fa-youtube"></i> Educational Videos</h3>
+                    <div class="video-grid">
+                        <div class="video-card">
+                            <div class="video-thumbnail">
+                                <img src="[img.youtube.com](https://img.youtube.com/vi/hLBmr6KgG4g/maxresdefault.jpg)" alt="Data Quality">
+                                <div class="play-btn"><i class="fas fa-play"></i></div>
+                            </div>
+                            <div class="video-info">
+                                <h4>Data Quality Fundamentals</h4>
+                                <p>Understanding dimensions and importance of data quality</p>
+                                <a href="[youtube.com](https://www.youtube.com/watch?v=hLBmr6KgG4g)" target="_blank" class="video-link">
+                                    <i class="fas fa-external-link-alt"></i> Watch on YouTube
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="video-card">
+                            <div class="video-thumbnail">
+                                <img src="[img.youtube.com](https://img.youtube.com/vi/z3W-q6kkP7s/maxresdefault.jpg)" alt="Data Cleansing">
+                                <div class="play-btn"><i class="fas fa-play"></i></div>
+                            </div>
+                            <div class="video-info">
+                                <h4>Data Cleansing Techniques</h4>
+                                <p>How to clean and standardize messy data</p>
+                                <a href="[youtube.com](https://www.youtube.com/watch?v=z3W-q6kkP7s)" target="_blank" class="video-link">
+                                    <i class="fas fa-external-link-alt"></i> Watch on YouTube
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="video-card">
+                            <div class="video-thumbnail">
+                                <img src="[img.youtube.com](https://img.youtube.com/vi/tDYqFaYBwJM/maxresdefault.jpg)" alt="Master Data Management">
+                                <div class="play-btn"><i class="fas fa-play"></i></div>
+                            </div>
+                            <div class="video-info">
+                                <h4>Master Data Management Explained</h4>
+                                <p>Creating a single source of truth for critical data</p>
+                                <a href="[youtube.com](https://www.youtube.com/watch?v=tDYqFaYBwJM)" target="_blank" class="video-link">
+                                    <i class="fas fa-external-link-alt"></i> Watch on YouTube
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="quality-quiz" class="tab-content">
+                <div class="quiz-section" data-quiz="quality">
+                    <h3><i class="fas fa-brain"></i> Test Your Knowledge</h3>
+                    <p class="quiz-intro">Answer these questions to check your understanding of data quality concepts.</p>
+                    
+                    <div class="quiz-progress">
+                        <div class="quiz-progress-bar">
+                            <div class="quiz-progress-fill" style="width: 0%"></div>
+                        </div>
+                        <span class="quiz-progress-text">Question 1 of 5</span>
+                    </div>
+
+                    <div class="quiz-container">
+                        <div class="quiz-question active" data-question="1">
+                            <div class="question-number">Question 1</div>
+                            <div class="question-text">Which dimension of data quality refers to data being uniform across different systems?</div>
+                            <div class="quiz-options">
+                                <label class="quiz-option">
+                                    <input type="radio" name="quality-q1" value="a">
+                                    <span class="option-marker">A</span>
+                                    <span class="option-text">Accuracy</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="quality-q1" value="b">
+                                    <span class="option-marker">B</span>
+                                    <span class="option-text">Completeness</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="quality-q1" value="c">
+                                    <span class="option-marker">C</span>
+                                    <span class="option-text">Consistency</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="quality-q1" value="d">
+                                    <span class="option-marker">D</span>
+                                    <span class="option-text">Timeliness</span>
+                                </label>
+                            </div>
+                            <div class="quiz-feedback"></div>
+                            <div class="quiz-actions">
+                                <button class="btn btn-primary check-answer">Check Answer</button>
+                                <button class="btn btn-secondary next-question" disabled>Next Question</button>
+                            </div>
+                        </div>
+
+                        <div class="quiz-question" data-question="2">
+                            <div class="question-number">Question 2</div>
+                            <div class="question-text">Which of the "Four Vs" of big data relates to uncertainty about data reliability?</div>
+                            <div class="quiz-options">
+                                <label class="quiz-option">
+                                    <input type="radio" name="quality-q2" value="a">
+                                    <span class="option-marker">A</span>
+                                    <span class="option-text">Volume</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="quality-q2" value="b">
+                                    <span class="option-marker">B</span>
+                                    <span class="option-text">Velocity</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="quality-q2" value="c">
+                                    <span class="option-marker">C</span>
+                                    <span class="option-text">Variety</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="quality-q2" value="d">
+                                    <span class="option-marker">D</span>
+                                    <span class="option-text">Veracity</span>
+                                </label>
+                            </div>
+                            <div class="quiz-feedback"></div>
+                            <div class="quiz-actions">
+                                <button class="btn btn-primary check-answer">Check Answer</button>
+                                <button class="btn btn-secondary next-question" disabled>Next Question</button>
+                            </div>
+                        </div>
+
+                        <div class="quiz-question" data-question="3">
+                            <div class="question-number">Question 3</div>
+                            <div class="question-text">What is the most effective approach to data quality management?</div>
+                            <div class="quiz-options">
+                                <label class="quiz-option">
+                                    <input type="radio" name="quality-q3" value="a">
+                                    <span class="option-marker">A</span>
+                                    <span class="option-text">Fix errors after they're discovered</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="quality-q3" value="b">
+                                    <span class="option-marker">B</span>
+                                    <span class="option-text">Prevent errors at the source</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="quality-q3" value="c">
+                                    <span class="option-marker">C</span>
+                                    <span class="option-text">Delete all questionable data</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="quality-q3" value="d">
+                                    <span class="option-marker">D</span>
+                                    <span class="option-text">Ignore minor quality issues</span>
+                                </label>
+                            </div>
+                            <div class="quiz-feedback"></div>
+                            <div class="quiz-actions">
+                                <button class="btn btn-primary check-answer">Check Answer</button>
+                                <button class="btn btn-secondary next-question" disabled>Next Question</button>
+                            </div>
+                        </div>
+
+                        <div class="quiz-question" data-question="4">
+                            <div class="question-number">Question 4</div>
+                            <div class="question-text">What is deduplication?</div>
+                            <div class="quiz-options">
+                                <label class="quiz-option">
+                                    <input type="radio" name="quality-q4" value="a">
+                                    <span class="option-marker">A</span>
+                                    <span class="option-text">Creating backup copies of data</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="quality-q4" value="b">
+                                    <span class="option-marker">B</span>
+                                    <span class="option-text">Removing duplicate records from a dataset</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="quality-q4" value="c">
+                                    <span class="option-marker">C</span>
+                                    <span class="option-text">Encrypting sensitive data</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="quality-q4" value="d">
+                                    <span class="option-marker">D</span>
+                                    <span class="option-text">Compressing data for storage</span>
+                                </label>
+                            </div>
+                            <div class="quiz-feedback"></div>
+                            <div class="quiz-actions">
+                                <button class="btn btn-primary check-answer">Check Answer</button>
+                                <button class="btn btn-secondary next-question" disabled>Next Question</button>
+                            </div>
+                        </div>
+
+                        <div class="quiz-question" data-question="5">
+                            <div class="question-number">Question 5</div>
+                            <div class="question-text">Master Data Management (MDM) helps organizations create:</div>
+                            <div class="quiz-options">
+                                <label class="quiz-option">
+                                    <input type="radio" name="quality-q5" value="a">
+                                    <span class="option-marker">A</span>
+                                    <span class="option-text">Multiple versions of data for different departments</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="quality-q5" value="b">
+                                    <span class="option-marker">B</span>
+                                    <span class="option-text">A single, authoritative source of truth for critical data</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="quality-q5" value="c">
+                                    <span class="option-marker">C</span>
+                                    <span class="option-text">Temporary data for testing</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="quality-q5" value="d">
+                                    <span class="option-marker">D</span>
+                                    <span class="option-text">Historical archives only</span>
+                                </label>
+                            </div>
+                            <div class="quiz-feedback"></div>
+                            <div class="quiz-actions">
+                                <button class="btn btn-primary check-answer">Check Answer</button>
+                                <button class="btn btn-primary finish-quiz" style="display: none;">See Results</button>
+                            </div>
+                        </div>
+
+                        <div class="quiz-results">
+                            <div class="results-icon">
+                                <i class="fas fa-trophy"></i>
+                            </div>
+                            <div class="results-score">0/5</div>
+                            <div class="results-message">Keep learning!</div>
+                            <button class="btn btn-primary retry-quiz">Try Again</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Topic 5: Information Governance -->
+        <section id="governance" class="content-section">
+            <div class="content-header">
+                <div class="breadcrumb">
+                    <a href="#" data-section="home">Home</a>
+                    <i class="fas fa-chevron-right"></i>
+                    <span>Information Governance</span>
+                </div>
+                <div class="content-title">
+                    <div class="icon-wrapper" style="background: linear-gradient(135deg, #ef4444, #dc2626);">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h2>Information Governance</h2>
+                </div>
+                <p class="content-description">
+                    Information governance establishes the policies, procedures, and standards for managing information assets throughout their lifecycle. It ensures data is secure, compliant, and used effectively to support organizational goals.
+                </p>
+            </div>
+
+            <div class="content-tabs">
+                <button class="content-tab active" data-tab="governance-learn">
+                    <i class="fas fa-book-reader"></i> Learn
+                </button>
+                <button class="content-tab" data-tab="governance-videos">
+                    <i class="fas fa-video"></i> Videos
+                </button>
+                <button class="content-tab" data-tab="governance-quiz">
+                    <i class="fas fa-question-circle"></i> Quiz
+                </button>
+            </div>
+
+            <div id="governance-learn" class="tab-content active">
+                <div class="article-content">
+                    <h3>What is Information Governance?</h3>
+                    <p><strong>Information governance (IG)</strong> is the strategic framework of policies, processes, roles, standards, and metrics that ensures the effective and efficient use of information in enabling an organization to achieve its goals. It encompasses accountability, oversight, and management of data and information assets.</p>
+
+                    <div class="highlight-box">
+                        <h4><i class="fas fa-balance-scale"></i> The Balance of Governance</h4>
+                        <p>Information governance balances the need to maximize the value of information while minimizing risks and costs. It provides guardrails that enable—rather than restrict—information use.</p>
+                    </div>
+
+                    <h3>Key Components of Information Governance</h3>
+
+                    <h4>1. Data Governance</h4>
+                    <p>The subset of information governance focused specifically on data management:</p>
+                    <ul>
+                        <li>Data ownership and stewardship</li>
+                        <li>Data quality standards and metrics</li>
+                        <li>Data definitions and business glossaries</li>
+                        <li>Data lifecycle management</li>
+                    </ul>
+
+                    <h4>2. Information Security</h4>
+                    <p>Protecting information from unauthorized access, use, disclosure, or destruction:</p>
+                    <ul>
+                        <li>Access controls and authentication</li>
+                        <li>Encryption and data masking</li>
+                        <li>Security monitoring and incident response</li>
+                        <li>Cybersecurity frameworks (NIST, ISO 27001)</li>
+                    </ul>
+
+                    <h4>3. Privacy and Compliance</h4>
+                    <p>Meeting legal and regulatory requirements for data handling:</p>
+                    
+                    <div class="key-terms">
+                        <dl class="term-card">
+                            <dt>GDPR</dt>
+                            <dd>General Data Protection Regulation (EU) - comprehensive data privacy law</dd>
+                        </dl>
+                        <dl class="term-card">
+                            <dt>HIPAA</dt>
+                            <dd>Health Insurance Portability and Accountability Act (US) - healthcare data protection</dd>
+                        </dl>
+                        <dl class="term-card">
+                            <dt>SOX</dt>
+                            <dd>Sarbanes-Oxley Act - financial reporting and record retention</dd>
+                        </dl>
+                        <dl class="term-card">
+                            <dt>CCPA</dt>
+                            <dd>California Consumer Privacy Act - consumer data rights</dd>
+                        </dl>
+                    </div>
+
+                    <h4>4. Records Management</h4>
+                    <p>Systematic control of records throughout their lifecycle:</p>
+                    <ul>
+                        <li>Retention schedules and policies</li>
+                        <li>Records classification and organization</li>
+                        <li>Legal hold and e-discovery</li>
+                        <li>Secure destruction and disposal</li>
+                    </ul>
+
+                    <h3>Information Governance Roles</h3>
+                    <ul>
+                        <li><strong>Chief Data Officer (CDO):</strong> Executive responsibility for data strategy and governance</li>
+                        <li><strong>Data Steward:</strong> Subject matter expert responsible for data quality in their domain</li>
+                        <li><strong>Data Owner:</strong> Business accountability for specific data assets</li>
+                        <li><strong>Data Custodian:</strong> Technical responsibility for data storage and security</li>
+                        <li><strong>Data Governance Council:</strong> Cross-functional body overseeing governance initiatives</li>
+                    </ul>
+
+                    <h3>Governance Frameworks</h3>
+
+                    <div class="highlight-box success">
+                        <h4><i class="fas fa-clipboard-list"></i> DAMA-DMBOK</h4>
+                        <p>The Data Management Body of Knowledge from DAMA International provides comprehensive guidelines across 11 knowledge areas including data governance, data architecture, data quality, and data security.</p>
+                    </div>
+
+                    <h4>Other Common Frameworks</h4>
+                    <ul>
+                        <li><strong>COBIT:</strong> Control Objectives for Information Technologies</li>
+                        <li><strong>ISO 38500:</strong> IT Governance standard</li>
+                        <li><strong>CMMI Data Management:</strong> Capability Maturity Model Integration</li>
+                        <li><strong>EDM Council DCAM:</strong> Data Management Capability Assessment Model</li>
+                    </ul>
+
+                    <h3>Implementing Information Governance</h3>
+
+                    <h4>Step 1: Assessment</h4>
+                    <p>Understand current state—what data exists, where it's stored, who owns it, and what risks exist.</p>
+
+                    <h4>Step 2: Strategy</h4>
+                    <p>Define goals, priorities, and a roadmap aligned with business objectives.</p>
+
+                    <h4>Step 3: Organization</h4>
+                    <p>Establish roles, responsibilities, and governance structures.</p>
+
+                    <h4>Step 4: Policies</h4>
+                    <p>Create clear, enforceable policies for data handling, security, and compliance.</p>
+
+                    <h4>Step 5: Implementation</h4>
+                    <p>Deploy tools, training, and processes to operationalize governance.</p>
+
+                    <h4>Step 6: Monitoring</h4>
+                    <p>Measure compliance, track metrics, and continuously improve.</p>
+
+                    <h3>Benefits of Strong Information Governance</h3>
+                    <ul>
+                        <li>Reduced compliance risks and penalties</li>
+                        <li>Improved data quality and trustworthiness</li>
+                        <li>Better decision-making from reliable information</li>
+                        <li>Lower storage and management costs</li>
+                        <li>Enhanced customer trust and reputation</li>
+                        <li>Faster response to legal and regulatory requests</li>
+                    </ul>
+
+                    <div class="highlight-box warning">
+                        <h4><i class="fas fa-exclamation-circle"></i> Common Pitfalls</h4>
+                        <p>Governance fails when it becomes bureaucratic overhead rather than enabling value. Success requires executive sponsorship, clear business benefits, and incremental implementation.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="governance-videos" class="tab-content">
+                <div class="video-section">
+                    <h3><i class="fab fa-youtube"></i> Educational Videos</h3>
+                    <div class="video-grid">
+                        <div class="video-card">
+                            <div class="video-thumbnail">
+                                <img src="[img.youtube.com](https://img.youtube.com/vi/ibRsCn-Bzz8/maxresdefault.jpg)" alt="Data Governance">
+                                <div class="play-btn"><i class="fas fa-play"></i></div>
+                            </div>
+                            <div class="video-info">
+                                <h4>Data Governance Explained</h4>
+                                <p>Introduction to data governance concepts and practices</p>
+                                <a href="[youtube.com](https://www.youtube.com/watch?v=ibRsCn-Bzz8)" target="_blank" class="video-link">
+                                    <i class="fas fa-external-link-alt"></i> Watch on YouTube
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="video-card">
+                            <div class="video-thumbnail">
+                                <img src="[img.youtube.com](https://img.youtube.com/vi/H-o_l8RZJww/maxresdefault.jpg)" alt="GDPR">
+                                <div class="play-btn"><i class="fas fa-play"></i></div>
+                            </div>
+                            <div class="video-info">
+                                <h4>GDPR Compliance Explained</h4>
+                                <p>Understanding the General Data Protection Regulation</p>
+                                <a href="[youtube.com](https://www.youtube.com/watch?v=H-o_l8RZJww)" target="_blank" class="video-link">
+                                    <i class="fas fa-external-link-alt"></i> Watch on YouTube
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="video-card">
+                            <div class="video-thumbnail">
+                                <img src="[img.youtube.com](https://img.youtube.com/vi/inWWhr5tnEA/maxresdefault.jpg)" alt="Information Security">
+                                <div class="play-btn"><i class="fas fa-play"></i></div>
+                            </div>
+                            <div class="video-info">
+                                <h4>Information Security Fundamentals</h4>
+                                <p>Core concepts in protecting organizational information</p>
+                                <a href="[youtube.com](https://www.youtube.com/watch?v=inWWhr5tnEA)" target="_blank" class="video-link">
+                                    <i class="fas fa-external-link-alt"></i> Watch on YouTube
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="governance-quiz" class="tab-content">
+                <div class="quiz-section" data-quiz="governance">
+                    <h3><i class="fas fa-brain"></i> Test Your Knowledge</h3>
+                    <p class="quiz-intro">Answer these questions to check your understanding of information governance concepts.</p>
+                    
+                    <div class="quiz-progress">
+                        <div class="quiz-progress-bar">
+                            <div class="quiz-progress-fill" style="width: 0%"></div>
+                        </div>
+                        <span class="quiz-progress-text">Question 1 of 5</span>
+                    </div>
+
+                    <div class="quiz-container">
+                        <div class="quiz-question active" data-question="1">
+                            <div class="question-number">Question 1</div>
+                            <div class="question-text">Which regulation focuses on healthcare data protection in the United States?</div>
+                            <div class="quiz-options">
+                                <label class="quiz-option">
+                                    <input type="radio" name="governance-q1" value="a">
+                                    <span class="option-marker">A</span>
+                                    <span class="option-text">GDPR</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="governance-q1" value="b">
+                                    <span class="option-marker">B</span>
+                                    <span class="option-text">HIPAA</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="governance-q1" value="c">
+                                    <span class="option-marker">C</span>
+                                    <span class="option-text">SOX</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="governance-q1" value="d">
+                                    <span class="option-marker">D</span>
+                                    <span class="option-text">CCPA</span>
+                                </label>
+                            </div>
+                            <div class="quiz-feedback"></div>
+                            <div class="quiz-actions">
+                                <button class="btn btn-primary check-answer">Check Answer</button>
+                                <button class="btn btn-secondary next-question" disabled>Next Question</button>
+                            </div>
+                        </div>
+
+                        <div class="quiz-question" data-question="2">
+                            <div class="question-number">Question 2</div>
+                            <div class="question-text">Who has executive responsibility for data strategy and governance?</div>
+                            <div class="quiz-options">
+                                <label class="quiz-option">
+                                    <input type="radio" name="governance-q2" value="a">
+                                    <span class="option-marker">A</span>
+                                    <span class="option-text">Data Steward</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="governance-q2" value="b">
+                                    <span class="option-marker">B</span>
+                                    <span class="option-text">Data Custodian</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="governance-q2" value="c">
+                                    <span class="option-marker">C</span>
+                                    <span class="option-text">Chief Data Officer (CDO)</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="governance-q2" value="d">
+                                    <span class="option-marker">D</span>
+                                    <span class="option-text">Database Administrator</span>
+                                </label>
+                            </div>
+                            <div class="quiz-feedback"></div>
+                            <div class="quiz-actions">
+                                <button class="btn btn-primary check-answer">Check Answer</button>
+                                <button class="btn btn-secondary next-question" disabled>Next Question</button>
+                            </div>
+                        </div>
+
+                        <div class="quiz-question" data-question="3">
+                            <div class="question-number">Question 3</div>
+                            <div class="question-text">DAMA-DMBOK is:</div>
+                            <div class="quiz-options">
+                                <label class="quiz-option">
+                                    <input type="radio" name="governance-q3" value="a">
+                                    <span class="option-marker">A</span>
+                                    <span class="option-text">A type of database</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="governance-q3" value="b">
+                                    <span class="option-marker">B</span>
+                                    <span class="option-text">A data governance framework and body of knowledge</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="governance-q3" value="c">
+                                    <span class="option-marker">C</span>
+                                    <span class="option-text">A security software tool</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="governance-q3" value="d">
+                                    <span class="option-marker">D</span>
+                                    <span class="option-text">A government agency</span>
+                                </label>
+                            </div>
+                            <div class="quiz-feedback"></div>
+                            <div class="quiz-actions">
+                                <button class="btn btn-primary check-answer">Check Answer</button>
+                                <button class="btn btn-secondary next-question" disabled>Next Question</button>
+                            </div>
+                        </div>
+
+                        <div class="quiz-question" data-question="4">
+                            <div class="question-number">Question 4</div>
+                            <div class="question-text">What is the primary purpose of records retention schedules?</div>
+                            <div class="quiz-options">
+                                <label class="quiz-option">
+                                    <input type="radio" name="governance-q4" value="a">
+                                    <span class="option-marker">A</span>
+                                    <span class="option-text">Keep all records forever</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="governance-q4" value="b">
+                                    <span class="option-marker">B</span>
+                                    <span class="option-text">Define how long records must be kept and when to dispose of them</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="governance-q4" value="c">
+                                    <span class="option-marker">C</span>
+                                    <span class="option-text">Delete all records immediately</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="governance-q4" value="d">
+                                    <span class="option-marker">D</span>
+                                    <span class="option-text">Create backup copies</span>
+                                </label>
+                            </div>
+                            <div class="quiz-feedback"></div>
+                            <div class="quiz-actions">
+                                <button class="btn btn-primary check-answer">Check Answer</button>
+                                <button class="btn btn-secondary next-question" disabled>Next Question</button>
+                            </div>
+                        </div>
+
+                        <div class="quiz-question" data-question="5">
+                            <div class="question-number">Question 5</div>
+                            <div class="question-text">A Data Steward's primary responsibility is:</div>
+                            <div class="quiz-options">
+                                <label class="quiz-option">
+                                    <input type="radio" name="governance-q5" value="a">
+                                    <span class="option-marker">A</span>
+                                    <span class="option-text">Managing database servers</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="governance-q5" value="b">
+                                    <span class="option-marker">B</span>
+                                    <span class="option-text">Ensuring data quality in their domain as a subject matter expert</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="governance-q5" value="c">
+                                    <span class="option-marker">C</span>
+                                    <span class="option-text">Writing software code</span>
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="governance-q5" value="d">
+                                    <span class="option-marker">D</span>
+                                    <span class="option-text">Training new employees</span>
+                                </label>
+                            </div>
+                            <div class="quiz-feedback"></div>
+                            <div class="quiz-actions">
+                                <button class="btn btn-primary check-answer">Check Answer</button>
+                                <button class="btn btn-primary finish-quiz" style="display: none;">See Results</button>
+                            </div>
+                        </div>
+
+                        <div class="quiz-results">
+                            <div class="results-icon">
+                                <i class="fas fa-trophy"></i>
+                            </div>
+                            <div class="results-score">0/5</div>
+                            <div class="results-message">Keep learning!</div>
+                            <button class="btn btn-primary retry-quiz">Try Again</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Digital Library</h4>
+                <p style="font-size: 0.875rem; line-height: 1.6;">
+                    A comprehensive learning resource for Information Management, covering storage & retrieval, system types, tools, data quality, and governance.
+                </p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#" data-section="home">Home</a></li>
+                    <li><a href="#" data-section="isr">Information Storage & Retrieval</a></li>
+                    <li><a href="#" data-section="types">Types of Information Systems</a></li>
+                    <li><a href="#" data-section="tools">Tools & Technologies</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>More Topics</h4>
+                <ul>
+                    <li><a href="#" data-section="quality">Data Quality Issues</a></li>
+                    <li><a href="#" data-section="governance">Information Governance</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="[dama.org](https://www.dama.org/)" target="_blank">DAMA International</a></li>
+                    <li><a href="[lis.academy](https://lis.academy/information-processing-retrieval)" target="_blank">LIS Academy</a></li>
+                    <li><a href="[openstax.org](https://openstax.org/books/foundations-information-systems/)" target="_blank">OpenStax IS</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 Digital Library - Information Management. Educational purposes only.</p>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-top" id="scrollTop">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script>
+        // Quiz Answer Keys
+        const answerKeys = {
+            isr: {
+                1: 'b', // Precision
+                2: 'b', // NoSQL
+                3: 'b', // Metadata
+                4: 'a', // Dewey Decimal
+                5: 'c'  // AND, OR, NOT
+            },
+            types: {
+                1: 'b', // TPS
+                2: 'c', // Senior executives
+                3: 'b', // Integrate business processes
+                4: 'b', // DSS
+                5: 'b'  // Middle managers
+            },
+            tools: {
+                1: 'c', // SaaS
+                2: 'b', // Document-based NoSQL
+                3: 'b', // Extract, Transform, Load
+                4: 'b', // Tableau
+                5: 'b'  // Data processing
+            },
+            quality: {
+                1: 'c', // Consistency
+                2: 'd', // Veracity
+                3: 'b', // Prevention
+                4: 'b', // Removing duplicates
+                5: 'b'  // Single source of truth
+            },
+            governance: {
+                1: 'b', // HIPAA
+                2: 'c', // CDO
+                3: 'b', // Framework
+                4: 'b', // Define retention
+                5: 'b'  // Data quality SME
+            }
+        };
+
+        // Quiz Progress Storage
+        const quizProgress = {
+            isr: { completed: false, score: 0 },
+            types: { completed: false, score: 0 },
+            tools: { completed: false, score: 0 },
+            quality: { completed: false, score: 0 },
+            governance: { completed: false, score: 0 }
+        };
+
+        // Navigation
+        document.querySelectorAll('[data-section]').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const sectionId = link.dataset.section;
+                
+                // Update nav active state
+                document.querySelectorAll('.nav-links a').forEach(navLink => {
+                    navLink.classList.remove('active');
+                    if (navLink.dataset.section === sectionId) {
+                        navLink.classList.add('active');
+                    }
+                });
+
+                // Show corresponding section
+                document.querySelectorAll('.content-section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                document.getElementById(sectionId).classList.add('active');
+
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+
+        // Topic Cards Navigation
+        document.querySelectorAll('.topic-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const topicId = card.dataset.topic;
+                
+                // Update nav
+                document.querySelectorAll('.nav-links a').forEach(navLink => {
+                    navLink.classList.remove('active');
+                    if (navLink.dataset.section === topicId) {
+                        navLink.classList.add('active');
+                    }
+                });
+
+                // Show section
+                document.querySelectorAll('.content-section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                document.getElementById(topicId).classList.add('active');
+
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+
+        // Content Tabs
+        document.querySelectorAll('.content-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                const tabId = tab.dataset.tab;
+                const parent = tab.closest('.content-section');
+
+                // Update tab active state
+                parent.querySelectorAll('.content-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+
+                // Show corresponding content
+                parent.querySelectorAll('.tab-content').forEach(content => {
+                    content.classList.remove('active');
+                });
+                parent.querySelector(`#${tabId}`).classList.add('active');
+            });
+        });
+
+        // Quiz Functionality
+        document.querySelectorAll('.quiz-section').forEach(quizSection => {
+            const quizId = quizSection.dataset.quiz;
+            const questions = quizSection.querySelectorAll('.quiz-question');
+            const progressBar = quizSection.querySelector('.quiz-progress-fill');
+            const progressText = quizSection.querySelector('.quiz-progress-text');
+            const resultsSection = quizSection.querySelector('.quiz-results');
+            let currentQuestion = 1;
+            let score = 0;
+
+            // Option selection
+            quizSection.querySelectorAll('.quiz-option').forEach(option => {
+                option.addEventListener('click', () => {
+                    const questionDiv = option.closest('.quiz-question');
+                    if (questionDiv.classList.contains('answered')) return;
+
+                    questionDiv.querySelectorAll('.quiz-option').forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    option.classList.add('selected');
+                    option.querySelector('input').checked = true;
+                });
+            });
+
+            // Check Answer
+            quizSection.querySelectorAll('.check-answer').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const questionDiv = btn.closest('.quiz-question');
+                    const questionNum = parseInt(questionDiv.dataset.question);
+                    const selectedOption = questionDiv.querySelector('.quiz-option.selected');
+                    const feedback = questionDiv.querySelector('.quiz-feedback');
+                    const nextBtn = questionDiv.querySelector('.next-question');
+                    const finishBtn = questionDiv.querySelector('.finish-quiz');
+
+                    if (!selectedOption) {
+                        feedback.textContent = 'Please select an answer.';
+                        feedback.className = 'quiz-feedback show incorrect';
+                        return;
+                    }
+
+                    questionDiv.classList.add('answered');
+                    const selectedValue = selectedOption.querySelector('input').value;
+                    const correctAnswer = answerKeys[quizId][questionNum];
+
+                    // Mark options
+                    questionDiv.querySelectorAll('.quiz-option').forEach(opt => {
+                        const val = opt.querySelector('input').value;
+                        if (val === correctAnswer) {
+                            opt.classList.add('correct');
+                        } else if (opt.classList.contains('selected')) {
+                            opt.classList.add('incorrect');
+                        }
+                    });
+
+                    if (selectedValue === correctAnswer) {
+                        score++;
+                        feedback.innerHTML = '<i class="fas fa-check-circle"></i> Correct! Well done.';
+                        feedback.className = 'quiz-feedback show correct';
+                    } else {
+                        feedback.innerHTML = '<i class="fas fa-times-circle"></i> Incorrect. The correct answer is highlighted above.';
+                        feedback.className = 'quiz-feedback show incorrect';
+                    }
+
+                    btn.style.display = 'none';
+                    
+                    if (questionNum < 5) {
+                        nextBtn.disabled = false;
+                        nextBtn.style.display = 'inline-flex';
+                    } else {
+                        finishBtn.style.display = 'inline-flex';
+                    }
+                });
+            });
+
+            // Next Question
+            quizSection.querySelectorAll('.next-question').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    currentQuestion++;
+                    
+                    // Hide current, show next
+                    quizSection.querySelectorAll('.quiz-question').forEach(q => {
+                        q.classList.remove('active');
+                    });
+                    quizSection.querySelector(`[data-question="${currentQuestion}"]`).classList.add('active');
+
+                    // Update progress
+                    const progress = (currentQuestion - 1) / 5 * 100;
+                    progressBar.style.width = `${progress}%`;
+                    progressText.textContent = `Question ${currentQuestion} of 5`;
+                });
+            });
+
+            // Finish Quiz
+            quizSection.querySelectorAll('.finish-quiz').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Hide questions
+                    quizSection.querySelectorAll('.quiz-question').forEach(q => {
+                        q.classList.remove('active');
+                    });
+                    quizSection.querySelector('.quiz-progress').style.display = 'none';
+
+                    // Show results
+                    resultsSection.classList.add('show');
+                    resultsSection.querySelector('.results-score').textContent = `${score}/5`;
+
+                    const icon = resultsSection.querySelector('.results-icon');
+                    const message = resultsSection.querySelector('.results-message');
+
+                    if (score >= 4) {
+                        icon.className = 'results-icon excellent';
+                        icon.innerHTML = '<i class="fas fa-trophy"></i>';
+                        message.textContent = 'Excellent! You\'ve mastered this topic!';
+                    } else if (score >= 2) {
+                        icon.className = 'results-icon good';
+                        icon.innerHTML = '<i class="fas fa-star"></i>';
+                        message.textContent = 'Good job! Review the material for a higher score.';
+                    } else {
+                        icon.className = 'results-icon needs-work';
+                        icon.innerHTML = '<i class="fas fa-book"></i>';
+                        message.textContent = 'Keep studying! Review the learning material and try again.';
+                    }
+
+                    // Update progress
+                    quizProgress[quizId] = { completed: true, score: score };
+                    updateOverallProgress();
+                });
+            });
+
+            // Retry Quiz
+            quizSection.querySelectorAll('.retry-quiz').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    currentQuestion = 1;
+                    score = 0;
+
+                    // Reset UI
+                    resultsSection.classList.remove('show');
+                    quizSection.querySelector('.quiz-progress').style.display = 'flex';
+                    progressBar.style.width = '0%';
+                    progressText.textContent = 'Question 1 of 5';
+
+                    // Reset questions
+                    quizSection.querySelectorAll('.quiz-question').forEach((q, index) => {
+                        q.classList.remove('answered');
+                        if (index === 0) {
+                            q.classList.add('active');
+                        } else {
+                            q.classList.remove('active');
+                        }
+
+                        q.querySelectorAll('.quiz-option').forEach(opt => {
+                            opt.classList.remove('selected', 'correct', 'incorrect');
+                            opt.querySelector('input').checked = false;
+                        });
+
+                        q.querySelector('.quiz-feedback').className = 'quiz-feedback';
+                        q.querySelector('.quiz-feedback').textContent = '';
+                        
+                        const checkBtn = q.querySelector('.check-answer');
+                        const nextBtn = q.querySelector('.next-question');
+                        const finishBtn = q.querySelector('.finish-quiz');
+                        
+                        checkBtn.style.display = 'inline-flex';
+                        if (nextBtn) {
+                            nextBtn.disabled = true;
+                            nextBtn.style.display = 'inline-flex';
+                        }
+                        if (finishBtn) finishBtn.style.display = 'none';
+                    });
+                });
+            });
+        });
+
+        // Update Overall Progress
+        function updateOverallProgress() {
+            const completed = Object.values(quizProgress).filter(p => p.completed).length;
+            const totalScore = Object.values(quizProgress).reduce((sum, p) => sum + p.score, 0);
+            const maxScore = completed * 5;
+            
+            const percentage = completed > 0 ? Math.round((totalScore / 25) * 100) : 0;
+            document.getElementById('overallProgress').textContent = `${percentage}%`;
+        }
+
+        // Scroll to Top
+        const scrollTopBtn = document.getElementById('scrollTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                scrollTopBtn.classList.add('visible');
+            } else {
+                scrollTopBtn.classList.remove('visible');
+            }
+        });
+
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Search Functionality
+        const searchInput = document.getElementById('searchInput');
+        if (searchInput) {
+            searchInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    const query = searchInput.value.toLowerCase();
+                    
+                    // Simple search - navigate to matching topic
+                    const topicMap = {
+                        'storage': 'isr',
+                        'retrieval': 'isr',
+                        'database': 'isr',
+                        'index': 'isr',
+                        'types': 'types',
+                        'tps': 'types',
+                        'mis': 'types',
+                        'dss': 'types',
+                        'eis': 'types',
+                        'erp': 'types',
+                        'tools': 'tools',
+                        'technology': 'tools',
+                        'cloud': 'tools',
+                        'analytics': 'tools',
+                        'quality': 'quality',
+                        'accuracy': 'quality',
+                        'completeness': 'quality',
+                        'governance': 'governance',
+                        'security': 'governance',
+                        'compliance': 'governance',
+                        'gdpr': 'governance',
+                        'hipaa': 'governance'
+                    };
+
+                    for (const [key, section] of Object.entries(topicMap)) {
+                        if (query.includes(key)) {
+                            document.querySelectorAll('.nav-links a').forEach(navLink => {
+                                navLink.classList.remove('active');
+                                if (navLink.dataset.section === section) {
+                                    navLink.classList.add('active');
+                                }
+                            });
+                            document.querySelectorAll('.content-section').forEach(sec => {
+                                sec.classList.remove('active');
+                            });
+                            document.getElementById(section).classList.add('active');
+                            window.scrollTo({ top: 0, behavior: 'smooth' });
+                            searchInput.value = '';
+                            break;
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
